@@ -1,21 +1,749 @@
+
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-  <title>Raffaele Pio De Luca | Data Science Portfolio</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Raffaele Pio De Luca's personal Data Science portfolio: academic explorations, independent projects and questions worth asking.">
+  <meta name="theme-color" content="#f6f6f2">
+
+  <title>Raffaele Pio De Luca — Data Science Portfolio</title>
+
+  <style>
+    :root {
+      --bg: #f6f6f2;
+      --ink: #171816;
+      --muted: #6b6d68;
+      --line: #c9cbc5;
+      --panel: #e7e8e2;
+      --accent: #4d624c;
+      --max: 1320px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    ::selection {
+      background: #c9d2c2;
+    }
+
+    .wrap {
+      width: min(calc(100% - 104px), var(--max));
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    .topbar {
+      height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .wordmark {
+      font-weight: 800;
+      letter-spacing: -.045em;
+      font-size: 17px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 37px;
+    }
+
+    .nav a {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .nav a:hover,
+    .textlink:hover {
+      color: var(--accent);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      line-height: 1.6;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 93px 0 101px;
+      min-height: 665px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero h1 {
+      max-width: 1180px;
+      font-weight: 800;
+      letter-spacing: -.087em;
+      line-height: .96;
+      font-size: clamp(68px, 9vw, 154px);
+      margin: 38px 0;
+    }
+
+    .hero h1 .line2 {
+      display: block;
+      color: var(--accent);
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 35px;
+    }
+
+    .intro {
+      max-width: 520px;
+      font-size: 19px;
+      line-height: 1.55;
+      letter-spacing: -.018em;
+    }
+
+    .hero-index {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+
+    /* SECTIONS */
+
+    .section {
+      border-top: 1px solid var(--ink);
+      padding: 30px 0 105px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      margin-bottom: 54px;
+    }
+
+    .section-count {
+      font-size: 12px;
+      letter-spacing: .12em;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: clamp(34px, 4.2vw, 66px);
+      letter-spacing: -.065em;
+      margin: 0;
+      font-weight: 800;
+    }
+
+    /* PROJECTS */
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+    }
+
+    .project {
+      min-width: 0;
+    }
+
+    .project-art {
+      height: 330px;
+      background: var(--panel);
+      overflow: hidden;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .project-art svg {
+      width: 85%;
+      max-height: 88%;
+    }
+
+    .project-info {
+      display: flex;
+      gap: 15px;
+      justify-content: space-between;
+      align-items: start;
+      padding-top: 18px;
+    }
+
+    .project-name {
+      font-weight: 750;
+      letter-spacing: -.045em;
+      font-size: clamp(21px, 2.1vw, 30px);
+      margin: 0 0 10px;
+    }
+
+    .project-description {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 420px;
+      margin: 0 0 10px;
+    }
+
+    .status {
+      border: 1px solid #9fa39b;
+      border-radius: 20px;
+      font-size: 10px;
+      letter-spacing: .07em;
+      font-weight: 700;
+      padding: 8px 10px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 10%;
+      align-items: start;
+    }
+
+    .about-lead {
+      font-weight: 700;
+      letter-spacing: -.05em;
+      line-height: 1.18;
+      font-size: clamp(29px, 3.8vw, 52px);
+      margin: 0;
+    }
+
+    .about-copy {
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 650px;
+    }
+
+    .about-copy p {
+      margin: 0 0 22px;
+    }
+
+    .skills {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .skill {
+      border: 1px solid var(--line);
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      padding-bottom: 125px;
+    }
+
+    .contact-text {
+      font-size: clamp(34px, 5.5vw, 81px);
+      letter-spacing: -.07em;
+      font-weight: 800;
+      line-height: 1.06;
+      margin: 0 0 35px;
+      max-width: 940px;
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 25px;
+      border: 1px solid var(--ink);
+      padding: 16px 21px;
+      font-weight: 700;
+      font-size: 13px;
+      transition: background .2s, color .2s;
+    }
+
+    .contact-link:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--ink);
+      padding: 24px 0 36px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    footer a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .wrap {
+        width: min(calc(100% - 44px), var(--max));
+      }
+
+      .hero {
+        padding: 85px 0;
+        min-height: 590px;
+      }
+
+      .hero h1 {
+        font-size: clamp(55px, 10.5vw, 94px);
+      }
+
+      .projects {
+        grid-template-columns: 1fr;
+      }
+
+      .project-art {
+        height: 310px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .section {
+        padding-bottom: 78px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar {
+        height: 75px;
+      }
+
+      .wordmark {
+        font-size: 13px;
+      }
+
+      .nav {
+        gap: 15px;
+      }
+
+      .nav a {
+        font-size: 10px;
+      }
+
+      .hero {
+        padding: 67px 0 76px;
+        min-height: 510px;
+      }
+
+      .hero h1 {
+        font-size: clamp(52px, 11vw, 75px);
+        letter-spacing: -.075em;
+      }
+
+      .hero-bottom {
+        display: block;
+      }
+
+      .intro {
+        font-size: 16px;
+      }
+
+      .hero-index {
+        display: inline-block;
+        margin-top: 42px;
+      }
+
+      .section-head {
+        margin-bottom: 35px;
+      }
+
+      .section-title {
+        font-size: 38px;
+      }
+
+      .project-art {
+        height: 255px;
+      }
+
+      .project-info {
+        flex-wrap: wrap;
+      }
+
+      .about-copy {
+        font-size: 15px;
+      }
+
+      .contact {
+        padding-bottom: 85px;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <h1>Raffaele Pio De Luca</h1>
-  <h2>My Data Science Journey</h2>
+  <div class="wrap">
 
-  <p>
-    A growing collection of academic and personal
-    projects, driven by curiosity and a passion
-    for discovering the stories behind data.
-  </p>
+    <!-- NAVIGATION -->
 
-  <h2>Projects</h2>
-  <p>Coming soon. One question at a time.</p>
+    <header class="topbar">
+      <a class="wordmark" href="#home">
+        RAFFAELE PIO DE LUCA<span style="color:var(--accent)">.</span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- HERO -->
+
+      <section class="hero" id="home">
+        <div>
+          <div class="eyebrow">
+            DATA SCIENCE PORTFOLIO
+            <span class="muted">/ NAPLES, ITALY</span>
+          </div>
+
+          <h1>
+            Curious by<br>
+            <span class="line2">nature.</span>
+            Driven by<br>
+            data.
+          </h1>
+        </div>
+
+        <div class="hero-bottom">
+          <p class="intro">
+            A growing collection of questions,
+            experiments and projects.
+            Exploring the stories behind data —
+            <strong>one question at a time.</strong>
+          </p>
+
+          <a class="hero-index textlink" href="#projects">
+            EXPLORE MY WORK &nbsp; ↘
+          </a>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+
+      <section class="section" id="projects">
+
+        <div class="section-head">
+          <div>
+            <div class="eyebrow muted">01 / THE WORK</div>
+            <h2 class="section-title">
+              Selected projects<span style="color:var(--accent)">.</span>
+            </h2>
+          </div>
+
+          <div class="section-count">2026 — ONGOING</div>
+        </div>
+
+        <div class="projects">
+
+          <!-- AUTOMOTIVE PROJECT -->
+
+          <article class="project">
+            <div class="project-art">
+
+              <svg viewBox="0 0 520 340"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg">
+
+                <g stroke="#bec2b7" stroke-width="1">
+                  <path d="M40 40V300M128 40V300M216 40V300M304 40V300M392 40V300M480 40V300"/>
+                  <path d="M40 40H480M40 92H480M40 144H480M40 196H480M40 248H480M40 300H480"/>
+                </g>
+
+                <path d="M40 255L105 228L168 242L235 155L298 184L363 95L418 118L480 55"
+                      stroke="#25322a"
+                      stroke-width="5"/>
+
+                <g fill="#25322a">
+                  <circle cx="40" cy="255" r="7"/>
+                  <circle cx="105" cy="228" r="7"/>
+                  <circle cx="168" cy="242" r="7"/>
+                  <circle cx="235" cy="155" r="7"/>
+                  <circle cx="298" cy="184" r="7"/>
+                  <circle cx="363" cy="95" r="7"/>
+                  <circle cx="418" cy="118" r="7"/>
+                  <circle cx="480" cy="55" r="7"/>
+                </g>
+
+                <text x="43" y="29"
+                      fill="#58645a"
+                      font-family="Arial"
+                      font-size="13"
+                      letter-spacing="3">
+                  MARKET SIGNALS / 01
+                </text>
+
+              </svg>
+            </div>
+
+            <div class="project-info">
+              <div>
+                <h3 class="project-name">
+                  European Automotive Market
+                </h3>
+
+                <p class="project-description">
+                  Exploring market trends, brands and
+                  the shift to electric mobility through data.
+                </p>
+
+                <div class="eyebrow muted">
+                  MARKET INTELLIGENCE / ANALYTICS
+                </div>
+              </div>
+
+              <span class="status">In development</span>
+            </div>
+          </article>
+
+          <!-- CINEMATCH PROJECT -->
+
+          <article class="project">
+            <div class="project-art">
+
+              <svg viewBox="0 0 520 340"
+                   xmlns="http://www.w3.org/2000/svg">
+
+                <g stroke="#96a095" stroke-width="2">
+                  <path d="M94 75L258 160L430 76"/>
+                  <path d="M94 75L118 282L258 160L398 280L430 76"/>
+                  <path d="M118 282L398 280"/>
+                  <path d="M258 160L320 56"/>
+                </g>
+
+                <g fill="#25322a">
+                  <circle cx="94" cy="75" r="30"/>
+                  <circle cx="258" cy="160" r="47"/>
+                  <circle cx="430" cy="76" r="27"/>
+                  <circle cx="118" cy="282" r="22"/>
+                  <circle cx="398" cy="280" r="34"/>
+                  <circle cx="320" cy="56" r="16"/>
+                </g>
+
+                <g fill="#e7e8e2">
+                  <circle cx="94" cy="75" r="8"/>
+                  <circle cx="258" cy="160" r="11"/>
+                  <circle cx="430" cy="76" r="7"/>
+                  <circle cx="398" cy="280" r="7"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="project-info">
+              <div>
+                <h3 class="project-name">CineMatch</h3>
+
+                <p class="project-description">
+                  Learning how data and statistical methods
+                  can help us explore movie preferences.
+                </p>
+
+                <div class="eyebrow muted">
+                  STATISTICS / RECOMMENDER SYSTEMS
+                </div>
+              </div>
+
+              <span class="status">In development</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ABOUT ME -->
+
+      <section class="section" id="about">
+
+        <div class="section-head">
+          <div>
+            <div class="eyebrow muted">02 / THE PERSON</div>
+
+            <h2 class="section-title">
+              A little about me<span style="color:var(--accent)">.</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+
+          <p class="about-lead">
+            I like asking questions.
+            Data gives me new ways to explore them.
+          </p>
+
+          <div class="about-copy">
+
+            <p>
+              Hi, I'm Raffaele. I'm pursuing a Master's
+              degree in Data Science at the University
+              of Naples Federico II, following a Bachelor's
+              degree in Economics and IT Management.
+            </p>
+
+            <p>
+              My interests sit where
+              <strong>data, business and technology</strong>
+              meet. I enjoy understanding how things work,
+              finding patterns and turning curiosity into
+              practical analysis.
+              This site is a record of what I'm learning,
+              testing and building along the way.
+            </p>
+
+            <p>
+              I'm especially curious about the automotive
+              industry and how data can help us better
+              understand its transformation.
+            </p>
+
+            <div class="skills">
+              <span class="skill">Python</span>
+              <span class="skill">SQL</span>
+              <span class="skill">R</span>
+              <span class="skill">Statistics</span>
+              <span class="skill">Power BI</span>
+              <span class="skill">Excel</span>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+
+      <section class="section contact" id="contact">
+
+        <div class="section-head">
+          <div>
+            <div class="eyebrow muted">03 / GET IN TOUCH</div>
+
+            <h2 class="section-title">
+              Let's connect<span style="color:var(--accent)">.</span>
+            </h2>
+          </div>
+        </div>
+
+        <p class="contact-text">
+          Good conversations start with a question.
+        </p>
+
+        <div class="contact-actions">
+
+          <a class="contact-link"
+             href="mailto:raffaeledlucawork@gmail.com">
+            EMAIL ME <span>↗</span>
+          </a>
+
+          <a class="contact-link"
+             href="https://www.linkedin.com/in/raffaele-pio-de-luca-6b696332b/"
+             target="_blank"
+             rel="noopener noreferrer">
+            LINKEDIN <span>↗</span>
+          </a>
+
+          <a class="contact-link"
+             href="https://github.com/raffaelepiodeluca"
+             target="_blank"
+             rel="noopener noreferrer">
+            GITHUB <span>↗</span>
+          </a>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+      <span>
+        © <span id="year">2026</span> RAFFAELE PIO DE LUCA
+      </span>
+
+      <span>BUILT WITH CURIOSITY / NAPLES, ITALY</span>
+
+      <a href="#home">BACK TO TOP ↑</a>
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+  </script>
+
 </body>
 </html>
