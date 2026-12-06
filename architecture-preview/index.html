@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171320">
+  <meta name="description" content="An interactive map of questions and projects by Raffaele Pio De Luca — MSc Data Science, University of Naples Federico II.">
+  <title>Raffaele Pio De Luca — The Architecture of Curiosity (Preview)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./" class="logo" aria-label="Home">RP<span>RAFFAELE PIO DE LUCA</span></a>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="about.html">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <span class="topnote"><b>●</b> Interactive concept / 01</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="hero-intro">
+        <div>
+          <h1 class="hello">Some people see numbers.<br>I see <em>questions</em> worth exploring.</h1>
+          <p class="hello-caption">I'm Raffaele, a Data Science student drawn to the stories behind data — and the ideas that emerge when business, statistics and technology meet.</p>
+        </div>
+        <div class="intro-right">
+          <strong>Master's student<br>in Data Science.</strong>
+          <span>University of Naples Federico II<br>Naples, Italy</span>
+          <div class="mini-line"></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="atlas" aria-label="Interactive architectural map of Raffaele's projects and background">
+      <div id="atlas-fallback" class="atlas-fallback" aria-hidden="true">
+        <svg viewBox="0 0 580 480" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#c6a9c5" stroke-width="1.25" stroke-linejoin="round" fill="none">
+            <path fill="#755668" fill-opacity=".72" d="M92 205 210 137 312 195 194 263Z"/>
+            <path fill="#49394b" fill-opacity=".76" d="M92 205 194 263 194 385 92 325Z"/>
+            <path fill="#56445c" fill-opacity=".75" d="M194 263 312 195 312 319 194 385Z"/>
+            <path fill="#a38ab1" fill-opacity=".67" d="M290 145 380 92 475 144 381 201Z"/>
+            <path fill="#4a435f" fill-opacity=".74" d="M290 145 381 201 381 300 290 245Z"/>
+            <path fill="#686180" fill-opacity=".73" d="M381 201 475 144 475 246 381 300Z"/>
+            <path fill="#7eabac" fill-opacity=".65" d="M174 103 285 39 364 83 255 149Z"/>
+            <path fill="#4f747e" fill-opacity=".6" d="M174 103 255 149 255 201 174 158Z"/>
+            <path fill="#32545f" fill-opacity=".68" d="M255 149 364 83 364 137 255 201Z"/>
+            <path fill="#b99ba8" fill-opacity=".76" d="M248 324 339 271 415 313 325 370Z"/>
+            <path fill="#57445d" fill-opacity=".78" d="M248 324 325 370 325 438 248 393Z"/>
+            <path fill="#69576c" fill-opacity=".75" d="M325 370 415 313 415 378 325 438Z"/>
+          </g>
+          <g fill="#e9a47e"><circle cx="211" cy="170" r="3"/><circle cx="380" cy="92" r="3"/><circle cx="324" cy="369" r="3"/></g>
+        </svg>
+      </div>
+      <canvas id="atlas-canvas" class="atlas-canvas" aria-label="Interactive three-dimensional blocks. Drag to rotate and click a block to open its dedicated page." role="img"></canvas>
+      <svg class="atlas-lines" aria-hidden="true">
+        <path id="line-automotive"></path><circle id="dot-automotive" r="3.1"></circle>
+        <path id="line-research"></path><circle id="dot-research" r="3.1"></circle>
+        <path id="line-cinematch"></path><circle id="dot-cinematch" r="3.1"></circle>
+        <path id="line-about"></path><circle id="dot-about" r="3.1"></circle>
+      </svg>
+
+      <a class="stage-label auto" data-node="automotive" href="projects/automotive.html">
+        <span class="label-index">01 / MARKET INTELLIGENCE</span>
+        <strong>Automotive<br>Analytics</strong>
+        <small>Following Europe's changing mobility market.</small>
+        <span class="go">Explore project ↗</span>
+      </a>
+      <a class="stage-label research" data-node="research" href="projects/work-futures.html">
+        <span class="label-index">03 / INDEPENDENT RESEARCH</span>
+        <strong>Future of<br>Work</strong>
+        <small>Questions about how Gen Z sees its future.</small>
+        <span class="go">Explore project ↗</span>
+      </a>
+      <a class="stage-label cine" data-node="cinematch" href="projects/cinematch.html">
+        <span class="label-index">02 / STATISTICS & ML</span>
+        <strong>CineMatch</strong>
+        <small>Exploring what makes recommendations useful.</small>
+        <span class="go">Explore project ↗</span>
+      </a>
+      <a class="stage-label about" data-node="about" href="about.html">
+        <span class="label-index">04 / BEHIND THE DATA</span>
+        <strong>About me</strong>
+        <small>The background, the questions and the curiosity.</small>
+        <span class="go">Get to know me ↗</span>
+      </a>
+      <span class="atlas-tip" aria-hidden="true"></span>
+
+      <div class="atlas-index" aria-label="2D navigation to dedicated pages">
+        <div class="atlas-index-inner">
+          <a class="index-link" href="projects/automotive.html"><span>01 / ANALYTICS</span><strong>Automotive Analytics ↗</strong><small>Market intelligence · In development</small></a>
+          <a class="index-link" href="projects/cinematch.html"><span>02 / MACHINE LEARNING</span><strong>CineMatch ↗</strong><small>Statistics and recommenders · In development</small></a>
+          <a class="index-link" href="projects/work-futures.html"><span>03 / RESEARCH</span><strong>Future of Work ↗</strong><small>Gen Z survey · In development</small></a>
+          <a class="index-link" href="about.html"><span>04 / THE PERSON</span><strong>About Raffaele ↗</strong><small>Background and experience</small></a>
+        </div>
+      </div>
+
+      <div class="atlas-controls">
+        <div class="atlas-help"><b>Drag</b> to explore · <b>Click</b> to enter a space</div>
+        <div class="switcher" role="group" aria-label="Choose visualization mode">
+          <button type="button" data-mode="3d" aria-pressed="true">3D VIEW</button>
+          <button type="button" data-mode="2d" aria-pressed="false">2D INDEX</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="hero-outro">
+        <p><b>Four spaces, one ongoing journey.</b> Explore the architecture, or use the project index below. These are works in progress, not finished case studies.</p>
+        <div class="number">THE ARCHITECTURE OF CURIOSITY / 2026</div>
+      </div>
+
+      <section id="work" class="section" aria-labelledby="work-heading">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow accent">01 / AN OPEN NOTEBOOK</span>
+            <h2 class="section-title" id="work-heading">Selected work<span class="accent">.</span></h2>
+          </div>
+          <p class="section-sub">Academic ideas and personal experiments. The questions, the process, and eventually the findings.</p>
+        </div>
+        <div class="work-table">
+          <a href="projects/automotive.html" class="work-row"><span class="eyebrow accent">01</span><span class="work-name">European Automotive Market</span><span class="work-type">Market intelligence / WIP</span><span class="work-go">↗</span></a>
+          <a href="projects/cinematch.html" class="work-row"><span class="eyebrow accent">02</span><span class="work-name">CineMatch</span><span class="work-type">Statistical learning / WIP</span><span class="work-go">↗</span></a>
+          <a href="projects/work-futures.html" class="work-row"><span class="eyebrow accent">03</span><span class="work-name">Gen Z &amp; the Future of Work</span><span class="work-type">Exploratory research / WIP</span><span class="work-go">↗</span></a>
+        </div>
+      </section>
+
+      <section class="about-strip" aria-labelledby="about-intro-title">
+        <div><span class="eyebrow accent">02 / A LITTLE ABOUT ME</span><h2 id="about-intro-title">A business mind.<br>A curious eye for data.</h2></div>
+        <div><p>My path began with Economics and IT Management and continues with a Master's in Data Science at Federico II, taught in English. I want to understand not just what numbers say, but why they matter in the real world.</p><a class="text-link" href="about.html">Meet the person behind the projects ↗</a></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <h2 class="footer-heading">Let's make<br><span class="accent">connections.</span></h2>
+        <nav class="footer-links" aria-label="Contact links">
+          <a href="mailto:raffaeledlucawork@gmail.com">Email ↗</a>
+          <a href="https://www.linkedin.com/in/raffaele-pio-de-luca-6b696332b/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/raffaelepiodeluca" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> RAFFAELE PIO DE LUCA</span>
+        <span>Experimental preview · Main portfolio remains unchanged</span>
+        <a href="../" title="Return to current published portfolio">Current website ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+  <script>
+    // Keep the 2D navigation available even when the external 3D module cannot load.
+    (function(){
+      const stage=document.querySelector('.atlas');
+      stage.querySelectorAll('[data-mode]').forEach(button=>{
+        button.addEventListener('click',()=>{
+          const threeD=button.dataset.mode==='3d';
+          stage.classList.toggle('mode-index',!threeD);
+          stage.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode==='3d')===threeD)));
+        });
+      });
+    })();
+  </script>
+  <script type="module" src="atlas.js"></script>
+</body>
+</html>
