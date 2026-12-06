@@ -1,749 +1,326 @@
-
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <meta name="description" content="Raffaele Pio De Luca's personal Data Science portfolio: academic explorations, independent projects and questions worth asking.">
+  <meta name="description" content="Raffaele Pio De Luca's personal Data Science portfolio: academic work, independent experiments, and the questions behind the data.">
   <meta name="theme-color" content="#f6f6f2">
-
   <title>Raffaele Pio De Luca — Data Science Portfolio</title>
-
   <style>
     :root {
-      --bg: #f6f6f2;
-      --ink: #171816;
-      --muted: #6b6d68;
-      --line: #c9cbc5;
-      --panel: #e7e8e2;
-      --accent: #4d624c;
-      --max: 1320px;
+      --paper:#f6f6f2; --white:#fffefa; --ink:#1d211e; --muted:#656c65;
+      --line:#d5d9d0; --green:#486751; --light-green:#e8eee6;
+      --soft:#eeeee9; --max:1200px;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: Arial, Helvetica, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 5px;
-    }
-
-    ::selection {
-      background: #c9d2c2;
-    }
-
-    .wrap {
-      width: min(calc(100% - 104px), var(--max));
-      margin: auto;
-    }
-
-    /* NAVIGATION */
-
-    .topbar {
-      height: 86px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--ink);
-    }
-
-    .wordmark {
-      font-weight: 800;
-      letter-spacing: -.045em;
-      font-size: 17px;
-    }
-
-    .nav {
-      display: flex;
-      gap: 37px;
-    }
-
-    .nav a {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .07em;
-      text-transform: uppercase;
-    }
-
-    .nav a:hover,
-    .textlink:hover {
-      color: var(--accent);
-    }
-
-    .eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      line-height: 1.6;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    /* HERO */
-
-    .hero {
-      padding: 93px 0 101px;
-      min-height: 665px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .hero h1 {
-      max-width: 1180px;
-      font-weight: 800;
-      letter-spacing: -.087em;
-      line-height: .96;
-      font-size: clamp(68px, 9vw, 154px);
-      margin: 38px 0;
-    }
-
-    .hero h1 .line2 {
-      display: block;
-      color: var(--accent);
-    }
-
-    .hero-bottom {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 35px;
-    }
-
-    .intro {
-      max-width: 520px;
-      font-size: 19px;
-      line-height: 1.55;
-      letter-spacing: -.018em;
-    }
-
-    .hero-index {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .06em;
-      white-space: nowrap;
-    }
-
-    /* SECTIONS */
-
-    .section {
-      border-top: 1px solid var(--ink);
-      padding: 30px 0 105px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: start;
-      justify-content: space-between;
-      margin-bottom: 54px;
-    }
-
-    .section-count {
-      font-size: 12px;
-      letter-spacing: .12em;
-      font-weight: 700;
-    }
-
-    .section-title {
-      font-size: clamp(34px, 4.2vw, 66px);
-      letter-spacing: -.065em;
-      margin: 0;
-      font-weight: 800;
-    }
-
-    /* PROJECTS */
-
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 26px;
-    }
-
-    .project {
-      min-width: 0;
-    }
-
-    .project-art {
-      height: 330px;
-      background: var(--panel);
-      overflow: hidden;
-      position: relative;
-      display: grid;
-      place-items: center;
-    }
-
-    .project-art svg {
-      width: 85%;
-      max-height: 88%;
-    }
-
-    .project-info {
-      display: flex;
-      gap: 15px;
-      justify-content: space-between;
-      align-items: start;
-      padding-top: 18px;
-    }
-
-    .project-name {
-      font-weight: 750;
-      letter-spacing: -.045em;
-      font-size: clamp(21px, 2.1vw, 30px);
-      margin: 0 0 10px;
-    }
-
-    .project-description {
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--muted);
-      max-width: 420px;
-      margin: 0 0 10px;
-    }
-
-    .status {
-      border: 1px solid #9fa39b;
-      border-radius: 20px;
-      font-size: 10px;
-      letter-spacing: .07em;
-      font-weight: 700;
-      padding: 8px 10px;
-      white-space: nowrap;
-      text-transform: uppercase;
-    }
-
-    /* ABOUT */
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 10%;
-      align-items: start;
-    }
-
-    .about-lead {
-      font-weight: 700;
-      letter-spacing: -.05em;
-      line-height: 1.18;
-      font-size: clamp(29px, 3.8vw, 52px);
-      margin: 0;
-    }
-
-    .about-copy {
-      font-size: 17px;
-      line-height: 1.7;
-      max-width: 650px;
-    }
-
-    .about-copy p {
-      margin: 0 0 22px;
-    }
-
-    .skills {
-      display: flex;
-      gap: 9px;
-      flex-wrap: wrap;
-      margin-top: 25px;
-    }
-
-    .skill {
-      border: 1px solid var(--line);
-      padding: 9px 13px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    /* CONTACT */
-
-    .contact {
-      padding-bottom: 125px;
-    }
-
-    .contact-text {
-      font-size: clamp(34px, 5.5vw, 81px);
-      letter-spacing: -.07em;
-      font-weight: 800;
-      line-height: 1.06;
-      margin: 0 0 35px;
-      max-width: 940px;
-    }
-
-    .contact-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .contact-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 25px;
-      border: 1px solid var(--ink);
-      padding: 16px 21px;
-      font-weight: 700;
-      font-size: 13px;
-      transition: background .2s, color .2s;
-    }
-
-    .contact-link:hover {
-      background: var(--ink);
-      color: var(--bg);
-    }
-
-    /* FOOTER */
-
-    footer {
-      border-top: 1px solid var(--ink);
-      padding: 24px 0 36px;
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      font-size: 11px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    footer a {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* RESPONSIVE */
-
-    @media (max-width: 850px) {
-      .wrap {
-        width: min(calc(100% - 44px), var(--max));
-      }
-
-      .hero {
-        padding: 85px 0;
-        min-height: 590px;
-      }
-
-      .hero h1 {
-        font-size: clamp(55px, 10.5vw, 94px);
-      }
-
-      .projects {
-        grid-template-columns: 1fr;
-      }
-
-      .project-art {
-        height: 310px;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
-      .section {
-        padding-bottom: 78px;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .topbar {
-        height: 75px;
-      }
-
-      .wordmark {
-        font-size: 13px;
-      }
-
-      .nav {
-        gap: 15px;
-      }
-
-      .nav a {
-        font-size: 10px;
-      }
-
-      .hero {
-        padding: 67px 0 76px;
-        min-height: 510px;
-      }
-
-      .hero h1 {
-        font-size: clamp(52px, 11vw, 75px);
-        letter-spacing: -.075em;
-      }
-
-      .hero-bottom {
-        display: block;
-      }
-
-      .intro {
-        font-size: 16px;
-      }
-
-      .hero-index {
-        display: inline-block;
-        margin-top: 42px;
-      }
-
-      .section-head {
-        margin-bottom: 35px;
-      }
-
-      .section-title {
-        font-size: 38px;
-      }
-
-      .project-art {
-        height: 255px;
-      }
-
-      .project-info {
-        flex-wrap: wrap;
-      }
-
-      .about-copy {
-        font-size: 15px;
-      }
-
-      .contact {
-        padding-bottom: 85px;
-      }
-
-      footer {
-        flex-direction: column;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:104px}
+    body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+    ::selection{background:#cad8c8}
+    .container{width:min(calc(100% - 72px),var(--max));margin-inline:auto}
+    .micro{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+    .muted{color:var(--muted)}
+    .line{height:1px;background:var(--line)}
+    .arrow{display:inline-block;transition:transform .2s ease}
+    a:hover .arrow{transform:translate(3px,-3px)}
+    /* Real sticky navigation, not a floating screenshot header */
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(246,246,242,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    .header-inner{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+    .brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);font-weight:800;font-size:12px;letter-spacing:-.06em}
+    .brand-name{font-size:13px;font-weight:800;letter-spacing:-.025em}
+    .desktop-nav{display:flex;align-items:center;gap:30px}
+    .desktop-nav a{font-size:12px;font-weight:700;color:#5e645e;transition:color .2s ease}
+    .desktop-nav a:hover,.desktop-nav a.active{color:var(--green)}
+    .header-right{display:flex;align-items:center;gap:20px}
+    .availability{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:11px;font-weight:700;color:var(--muted)}
+    .availability::before{content:"";width:7px;height:7px;border-radius:50%;background:#76a37b}
+    .header-cta{padding:10px 15px;border:1px solid var(--ink);font-weight:700;font-size:12px;white-space:nowrap;transition:background .2s,color .2s}
+    .header-cta:hover{background:var(--ink);color:#fff}
+    .scroll-track{position:absolute;bottom:-1px;left:0;width:100%;height:2px;pointer-events:none}
+    .scroll-progress{height:100%;width:0;background:var(--green)}
+    /* Two-column editorial hero */
+    .hero{display:grid;grid-template-columns:1.13fr .87fr;gap:clamp(40px,6vw,100px);align-items:center;padding:80px 0 96px}
+    .hero-kicker{display:flex;align-items:center;gap:12px;color:var(--green);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .hero-kicker::before{content:"";display:block;width:27px;height:1px;background:var(--green)}
+    .hero h1{font-size:clamp(54px,6.05vw,91px);line-height:1.015;letter-spacing:-.079em;font-weight:800;margin:25px 0 27px;max-width:720px}
+    .hero h1 em{font-style:normal;color:var(--green)}
+    .hero .lead{max-width:530px;font-size:18px;line-height:1.7;color:#565e56;letter-spacing:-.01em}
+    .hero-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:35px}
+    .button-primary{background:var(--ink);color:#fff;padding:15px 20px;font-size:13px;font-weight:700;display:inline-flex;gap:30px;align-items:center;transition:background .2s,transform .2s}
+    .button-primary:hover{background:var(--green);transform:translateY(-2px)}
+    .button-link{padding:13px 3px;font-size:13px;font-weight:700;border-bottom:1px solid var(--ink)}
+    .hero-foot{margin-top:54px;display:flex;align-items:center;gap:16px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em}
+    .hero-foot .dot{width:3px;height:3px;border-radius:50%;background:var(--muted)}
+    .portrait{position:relative;min-height:475px;padding:20px 20px 0 0}
+    .portrait-frame{position:relative;height:100%;min-height:455px;overflow:hidden;background:#dfe4da;background-image:linear-gradient(142deg,#e6ebe2 0%,#d1d9cd 100%);display:flex;align-items:center;justify-content:center}
+    .portrait-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 58%,rgba(27,39,29,.26))}
+    .portrait-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;z-index:1}
+    .portrait-pattern{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(56,85,58,.13) 1px,transparent 1px),linear-gradient(to bottom,rgba(56,85,58,.13) 1px,transparent 1px);background-size:45px 45px;opacity:.6}
+    .portrait-monogram{position:relative;font-size:clamp(135px,17vw,265px);letter-spacing:-.16em;padding-right:.18em;line-height:1;font-weight:800;color:#aabca9;user-select:none}
+    .portrait-tag{position:absolute;left:22px;bottom:22px;z-index:2;color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
+    .portrait-side{position:absolute;right:-6px;top:16px;writing-mode:vertical-rl;font-size:10px;letter-spacing:.15em;font-weight:700;color:var(--muted)}
+    .portrait-counter{position:absolute;right:0;bottom:-17px;background:var(--white);border:1px solid var(--line);padding:16px 21px;z-index:3;min-width:166px}
+    .portrait-counter strong{display:block;font-size:25px;line-height:1;letter-spacing:-.07em}
+    .portrait-counter span{font-size:10px;letter-spacing:.07em;color:var(--muted)}
+    /* Section rhythm */
+    section.content-section{padding:95px 0;border-top:1px solid var(--line)}
+    .section-top{display:flex;align-items:flex-start;justify-content:space-between;gap:30px;margin-bottom:37px}
+    .section-top h2{font-size:clamp(36px,4.2vw,59px);letter-spacing:-.073em;line-height:1.05;margin:12px 0 0;font-weight:800}
+    .section-intro{max-width:420px;color:var(--muted);font-size:14px;line-height:1.7;margin-top:22px}
+    .section-side{align-self:flex-end;font-size:11px;letter-spacing:.1em;font-weight:700;color:var(--muted);white-space:nowrap}
+    /* Real project cards, with category filter and expanding briefs */
+    .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 30px}
+    .filter{cursor:pointer;border:1px solid var(--line);border-radius:0;color:var(--muted);background:transparent;padding:9px 14px;font-size:12px;font-weight:700;transition:background .2s,color .2s}
+    .filter:hover{border-color:var(--green);color:var(--green)}
+    .filter[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+    .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .project{background:var(--white);border:1px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+    .project:hover{transform:translateY(-4px);border-color:#b4c0b3;box-shadow:0 12px 32px rgba(37,52,39,.065)}
+    .project[hidden]{display:none}
+    .project-visual{height:235px;display:grid;place-items:center;position:relative;overflow:hidden}
+    .visual-auto{background:#e2e8dd}
+    .visual-movie{background:#e8e7e1}
+    .visual-survey{background:#e4e9e9}
+    .project-visual svg{width:85%;max-width:475px;height:78%;overflow:visible}
+    .project-visual .visual-label{position:absolute;top:18px;left:21px;font-size:10px;font-weight:800;letter-spacing:.13em;color:#56675a}
+    .project-body{padding:26px 26px 24px}
+    .project-labels{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:17px}
+    .project-status{border:1px solid #bec9bb;color:#5b725f;padding:5px 8px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+    .project h3{margin:0 0 9px;font-size:25px;letter-spacing:-.055em;line-height:1.15}
+    .project-desc{font-size:14px;color:var(--muted);line-height:1.67;margin:0 0 19px}
+    .stack{font-size:11px;font-weight:700;letter-spacing:.035em;color:#58665c}
+    .project details{border-top:1px solid var(--line);margin-top:24px}
+    .project summary{cursor:pointer;list-style:none;padding:17px 0 0;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:space-between}
+    .project summary::-webkit-details-marker{display:none}
+    .project summary::after{content:"+";font-size:20px;font-weight:400;line-height:1}
+    .project details[open] summary::after{content:"−"}
+    .project .brief{color:var(--muted);font-size:13px;line-height:1.65;padding:10px 0 0}
+    .project .brief p{margin:0 0 8px}
+    /* About is a story, not a CV pasted on a slide */
+    .about-grid{display:grid;grid-template-columns:.73fr 1.27fr;gap:clamp(40px,9vw,135px)}
+    .about-left{font-size:clamp(27px,3vw,39px);line-height:1.17;letter-spacing:-.055em;font-weight:800;max-width:340px}
+    .about-left span{color:var(--green)}
+    .about-right{font-size:16px;line-height:1.82;color:#515952;max-width:690px}
+    .about-right p{margin:0 0 21px}
+    .timeline{border-top:1px solid var(--line);margin-top:30px}
+    .timeline-item{display:grid;grid-template-columns:90px 1fr;gap:18px;padding:17px 0;border-bottom:1px solid var(--line)}
+    .timeline-year{font-size:11px;font-weight:800;color:var(--green)}
+    .timeline-name{font-weight:800;font-size:13px;color:var(--ink)}
+    .timeline-meta{font-size:12px;color:var(--muted);margin-top:4px}
+    /* Skills */
+    .skills-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .skill-group{background:var(--white);border-top:2px solid var(--ink);padding:27px 24px 30px;min-height:183px}
+    .skill-group h3{margin:0 0 23px;font-size:20px;letter-spacing:-.04em}
+    .skill-group p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+    .skills-note{margin-top:24px;color:var(--muted);font-size:12px}
+    /* Contact with actual actions */
+    .contact-section{background:var(--ink);color:var(--white);padding:80px 0 72px;margin-top:10px}
+    .contact-layout{display:grid;grid-template-columns:1fr .85fr;gap:70px;align-items:end}
+    .contact-section h2{font-size:clamp(46px,6vw,84px);line-height:1.02;letter-spacing:-.075em;margin:19px 0 22px}
+    .contact-section h2 span{color:#a7c7ac}
+    .contact-section p{color:#c3ccc4;max-width:550px;font-size:15px;line-height:1.75}
+    .contact-links{display:grid;gap:0}
+    .contact-links a{border-bottom:1px solid #4f584e;padding:18px 0;display:flex;justify-content:space-between;font-size:14px;font-weight:700;transition:color .2s}
+    .contact-links a:hover{color:#b4d7b6}
+    .contact-links a:first-child{border-top:1px solid #4f584e}
+    .footer{background:var(--ink);color:#a9b5aa}
+    .footer-inner{border-top:1px solid #4f584e;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0 29px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+    .footer a:hover{color:#fff}
+    @media(max-width:1100px){.availability{display:none}.hero{gap:45px}.portrait{min-height:410px}.portrait-frame{min-height:395px}}
+    @media(max-width:800px){.container{width:min(calc(100% - 40px),var(--max))}.header-inner{height:70px}.brand-name{display:none}.desktop-nav{gap:19px}.header-cta{display:none}.hero{grid-template-columns:1fr;gap:36px;padding:65px 0 80px}.hero h1{font-size:clamp(52px,9vw,76px)}.hero-foot{margin-top:30px}.portrait{width:min(100%,520px);min-height:390px;padding-right:15px}.portrait-frame{height:395px;min-height:395px}.portrait-side{right:0}.project-grid{grid-template-columns:1fr}.project-visual{height:265px}section.content-section{padding:72px 0}.about-grid{grid-template-columns:1fr;gap:25px}.about-left{max-width:580px}.skills-list{grid-template-columns:1fr 1fr}.contact-layout{grid-template-columns:1fr;gap:20px}}
+    @media(max-width:520px){.container{width:calc(100% - 34px)}.desktop-nav{gap:13px}.desktop-nav a{font-size:11px}.hero{padding-top:47px}.hero h1{font-size:clamp(46px,12vw,64px)}.hero .lead{font-size:16px}.hero-foot{font-size:10px;flex-wrap:wrap}.portrait{min-height:330px}.portrait-frame{min-height:315px;height:315px}.portrait-counter{right:-2px;bottom:-14px;min-width:132px;padding:12px 15px}.portrait-counter strong{font-size:20px}.section-top{display:block}.section-side{display:none}.section-top h2{font-size:40px}.project-visual{height:220px}.project-body{padding:23px 20px}.project h3{font-size:22px}.skills-list{grid-template-columns:1fr}.skill-group{min-height:unset}.contact-section{padding:64px 0}.contact-section h2{font-size:51px}.footer-inner{flex-direction:column;align-items:flex-start}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
   </style>
 </head>
-
 <body>
-  <div class="wrap">
-
-    <!-- NAVIGATION -->
-
-    <header class="topbar">
-      <a class="wordmark" href="#home">
-        RAFFAELE PIO DE LUCA<span style="color:var(--accent)">.</span>
+  <!-- The menu remains visible as you scroll. -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Raffaele Pio De Luca, back to home">
+        <span class="brand-mark">RP.</span><span class="brand-name">RAFFAELE PIO DE LUCA</span>
       </a>
-
-      <nav class="nav" aria-label="Main navigation">
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
       </nav>
-    </header>
+      <div class="header-right">
+        <span class="availability">Open to learning &amp; opportunities</span>
+        <a href="mailto:raffaeledlucawork@gmail.com" class="header-cta">Get in touch <span class="arrow">↗</span></a>
+      </div>
+    </div>
+    <div class="scroll-track"><div class="scroll-progress" id="scroll-progress"></div></div>
+  </header>
 
-    <main>
-
-      <!-- HERO -->
-
-      <section class="hero" id="home">
+  <main>
+    <div class="container">
+      <section class="hero" id="home" aria-labelledby="hero-title">
         <div>
-          <div class="eyebrow">
-            DATA SCIENCE PORTFOLIO
-            <span class="muted">/ NAPLES, ITALY</span>
+          <div class="hero-kicker">A PERSONAL DATA SCIENCE PORTFOLIO</div>
+          <h1 id="hero-title">Curious by<br><em>nature.</em><br>Driven by data.</h1>
+          <p class="lead">I'm Raffaele. I like starting with a question, getting lost in the data, and finding something worth sharing. This is where I keep track of what I'm learning and building.</p>
+          <div class="hero-actions">
+            <a href="#projects" class="button-primary">Explore projects <span class="arrow">↗</span></a>
+            <a href="#about" class="button-link">Get to know me <span class="arrow">↗</span></a>
           </div>
-
-          <h1>
-            Curious by<br>
-            <span class="line2">nature.</span>
-            Driven by<br>
-            data.
-          </h1>
+          <div class="hero-foot"><span>MSC DATA SCIENCE · FEDERICO II</span><span class="dot"></span><span>NAPLES, ITALY</span></div>
         </div>
-
-        <div class="hero-bottom">
-          <p class="intro">
-            A growing collection of questions,
-            experiments and projects.
-            Exploring the stories behind data —
-            <strong>one question at a time.</strong>
-          </p>
-
-          <a class="hero-index textlink" href="#projects">
-            EXPLORE MY WORK &nbsp; ↘
-          </a>
+        <div class="portrait">
+          <!-- TO ADD YOUR PHOTO: upload a picture named profile.jpg to a folder named assets. -->
+          <div class="portrait-frame">
+            <div class="portrait-pattern"></div>
+            <span class="portrait-monogram" aria-hidden="true">RP</span>
+            <img class="portrait-photo" src="assets/profile.jpg" alt="Portrait of Raffaele Pio De Luca" onerror="this.hidden=true" loading="eager">
+            <span class="portrait-tag">LEARNING IN PUBLIC / 2026</span>
+          </div>
+          <span class="portrait-side">A PERSONAL JOURNEY, NOT A FINISHED STORY</span>
+          <div class="portrait-counter"><strong>01 → ∞</strong><span>ONE QUESTION AT A TIME</span></div>
         </div>
       </section>
 
-      <!-- PROJECTS -->
-
-      <section class="section" id="projects">
-
-        <div class="section-head">
-          <div>
-            <div class="eyebrow muted">01 / THE WORK</div>
-            <h2 class="section-title">
-              Selected projects<span style="color:var(--accent)">.</span>
-            </h2>
-          </div>
-
-          <div class="section-count">2026 — ONGOING</div>
+      <section class="content-section" id="projects" aria-labelledby="projects-title">
+        <div class="section-top">
+          <div><span class="micro muted">01 / THE EXPLORATIONS</span><h2 id="projects-title">Selected work<span style="color:var(--green)">.</span></h2><p class="section-intro">Academic ideas, personal experiments and projects in progress. Here I share the questions as well as the process—not just the final chart.</p></div>
+          <span class="section-side">PROJECTS / LEARNING JOURNAL</span>
         </div>
-
-        <div class="projects">
-
-          <!-- AUTOMOTIVE PROJECT -->
-
-          <article class="project">
-            <div class="project-art">
-
-              <svg viewBox="0 0 520 340"
-                   fill="none"
-                   xmlns="http://www.w3.org/2000/svg">
-
-                <g stroke="#bec2b7" stroke-width="1">
-                  <path d="M40 40V300M128 40V300M216 40V300M304 40V300M392 40V300M480 40V300"/>
-                  <path d="M40 40H480M40 92H480M40 144H480M40 196H480M40 248H480M40 300H480"/>
-                </g>
-
-                <path d="M40 255L105 228L168 242L235 155L298 184L363 95L418 118L480 55"
-                      stroke="#25322a"
-                      stroke-width="5"/>
-
-                <g fill="#25322a">
-                  <circle cx="40" cy="255" r="7"/>
-                  <circle cx="105" cy="228" r="7"/>
-                  <circle cx="168" cy="242" r="7"/>
-                  <circle cx="235" cy="155" r="7"/>
-                  <circle cx="298" cy="184" r="7"/>
-                  <circle cx="363" cy="95" r="7"/>
-                  <circle cx="418" cy="118" r="7"/>
-                  <circle cx="480" cy="55" r="7"/>
-                </g>
-
-                <text x="43" y="29"
-                      fill="#58645a"
-                      font-family="Arial"
-                      font-size="13"
-                      letter-spacing="3">
-                  MARKET SIGNALS / 01
-                </text>
-
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button type="button" class="filter" data-filter="all" aria-pressed="true">All projects</button>
+          <button type="button" class="filter" data-filter="analytics" aria-pressed="false">Analytics</button>
+          <button type="button" class="filter" data-filter="ml" aria-pressed="false">Machine learning</button>
+          <button type="button" class="filter" data-filter="research" aria-pressed="false">Research</button>
+        </div>
+        <div class="project-grid" id="project-grid">
+          <!-- PROJECT 1: change name/status/description when you publish real results. -->
+          <article class="project" data-category="analytics">
+            <div class="project-visual visual-auto">
+              <span class="visual-label">01 / MARKET INTELLIGENCE</span>
+              <svg viewBox="0 0 480 260" role="img" aria-label="Decorative line chart illustrating market trends">
+                <g stroke="#bfccbd" stroke-width="1"><path d="M35 28V222M115 28V222M195 28V222M275 28V222M355 28V222M435 28V222"/><path d="M35 38H435M35 84H435M35 130H435M35 176H435M35 222H435"/></g>
+                <path d="M35 185L93 161L150 171L210 121L267 148L326 85L380 102L435 43" fill="none" stroke="#375d43" stroke-width="5" stroke-linecap="square"/>
+                <path d="M35 207L93 210L150 182L210 187L267 153L326 168L380 132L435 146" fill="none" stroke="#809c80" stroke-width="3" stroke-dasharray="6 7"/>
+                <g fill="#375d43"><circle cx="35" cy="185" r="5"/><circle cx="150" cy="171" r="5"/><circle cx="267" cy="148" r="5"/><circle cx="435" cy="43" r="5"/></g>
               </svg>
             </div>
-
-            <div class="project-info">
-              <div>
-                <h3 class="project-name">
-                  European Automotive Market
-                </h3>
-
-                <p class="project-description">
-                  Exploring market trends, brands and
-                  the shift to electric mobility through data.
-                </p>
-
-                <div class="eyebrow muted">
-                  MARKET INTELLIGENCE / ANALYTICS
-                </div>
-              </div>
-
-              <span class="status">In development</span>
+            <div class="project-body">
+              <div class="project-labels"><span class="micro muted">DATA ANALYSIS / AUTOMOTIVE</span><span class="project-status">In development</span></div>
+              <h3>European Automotive Market</h3>
+              <p class="project-desc">Exploring car registrations, changing market shares and the transition to electric mobility across Europe.</p>
+              <div class="stack">EXPLORING · PYTHON / SQL / POWER BI</div>
+              <details><summary>Read the project brief</summary><div class="brief"><p><strong>Question:</strong> How is Europe's automotive market changing, and what can public data tell us about the transition?</p><p><strong>Current stage:</strong> Project concept and analysis plan. Findings will appear here only after the data work is complete.</p></div></details>
             </div>
           </article>
-
-          <!-- CINEMATCH PROJECT -->
-
-          <article class="project">
-            <div class="project-art">
-
-              <svg viewBox="0 0 520 340"
-                   xmlns="http://www.w3.org/2000/svg">
-
-                <g stroke="#96a095" stroke-width="2">
-                  <path d="M94 75L258 160L430 76"/>
-                  <path d="M94 75L118 282L258 160L398 280L430 76"/>
-                  <path d="M118 282L398 280"/>
-                  <path d="M258 160L320 56"/>
-                </g>
-
-                <g fill="#25322a">
-                  <circle cx="94" cy="75" r="30"/>
-                  <circle cx="258" cy="160" r="47"/>
-                  <circle cx="430" cy="76" r="27"/>
-                  <circle cx="118" cy="282" r="22"/>
-                  <circle cx="398" cy="280" r="34"/>
-                  <circle cx="320" cy="56" r="16"/>
-                </g>
-
-                <g fill="#e7e8e2">
-                  <circle cx="94" cy="75" r="8"/>
-                  <circle cx="258" cy="160" r="11"/>
-                  <circle cx="430" cy="76" r="7"/>
-                  <circle cx="398" cy="280" r="7"/>
-                </g>
+          <!-- PROJECT 2 -->
+          <article class="project" data-category="ml">
+            <div class="project-visual visual-movie">
+              <span class="visual-label">02 / MACHINE LEARNING</span>
+              <svg viewBox="0 0 480 260" role="img" aria-label="Decorative network of connected points">
+                <g stroke="#a8afa5" stroke-width="2"><path d="M86 56L245 118L406 54M86 56L110 211L245 118L381 213L406 54M110 211L381 213M245 118L293 38"/></g>
+                <g fill="#2c4131"><circle cx="86" cy="56" r="30"/><circle cx="245" cy="118" r="44"/><circle cx="406" cy="54" r="25"/><circle cx="110" cy="211" r="20"/><circle cx="381" cy="213" r="33"/><circle cx="293" cy="38" r="17"/></g>
+                <g fill="#e8e7e1"><circle cx="86" cy="56" r="7"/><circle cx="245" cy="118" r="11"/><circle cx="406" cy="54" r="6"/><circle cx="381" cy="213" r="7"/></g>
               </svg>
             </div>
-
-            <div class="project-info">
-              <div>
-                <h3 class="project-name">CineMatch</h3>
-
-                <p class="project-description">
-                  Learning how data and statistical methods
-                  can help us explore movie preferences.
-                </p>
-
-                <div class="eyebrow muted">
-                  STATISTICS / RECOMMENDER SYSTEMS
-                </div>
-              </div>
-
-              <span class="status">In development</span>
+            <div class="project-body">
+              <div class="project-labels"><span class="micro muted">STATISTICS / RECOMMENDERS</span><span class="project-status">In development</span></div>
+              <h3>CineMatch</h3>
+              <p class="project-desc">A learning project about movie preferences, recommendations and how to evaluate predictions responsibly.</p>
+              <div class="stack">EXPLORING · STATISTICS / PYTHON / ML</div>
+              <details><summary>Read the project brief</summary><div class="brief"><p><strong>Question:</strong> What makes a movie recommendation useful, and how can we test it?</p><p><strong>Current stage:</strong> Working through the concepts and experimenting. Results and code will be linked after validation.</p></div></details>
             </div>
           </article>
-
+          <!-- PROJECT 3: a questionnaire project, no invented survey findings. -->
+          <article class="project" data-category="research">
+            <div class="project-visual visual-survey">
+              <span class="visual-label">03 / RESEARCH DESIGN</span>
+              <svg viewBox="0 0 480 260" role="img" aria-label="Decorative research questions and bar chart">
+                <rect x="72" y="29" width="336" height="202" fill="#f2f4f1" stroke="#bbc8c3"/><g fill="#4c6a63"><rect x="111" y="149" width="42" height="49"/><rect x="171" y="113" width="42" height="85"/><rect x="231" y="80" width="42" height="118"/><rect x="291" y="129" width="42" height="69"/></g><g stroke="#b0bcb6" stroke-width="2"><path d="M106 57H240M106 70H187M106 211H374"/></g><circle cx="354" cy="80" r="23" fill="none" stroke="#56746a" stroke-width="5"/><path d="M354 67C365 67 366 80 354 85V91" fill="none" stroke="#56746a" stroke-width="4"/><circle cx="354" cy="98" r="2" fill="#56746a"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-labels"><span class="micro muted">SURVEY / HUMAN BEHAVIOUR</span><span class="project-status">In development</span></div>
+              <h3>Gen Z &amp; the Future of Work</h3>
+              <p class="project-desc">Designing questions to explore what younger generations expect from work, growth and work–life balance.</p>
+              <div class="stack">EXPLORING · SURVEY DESIGN / DATA ANALYSIS</div>
+              <details><summary>Read the project brief</summary><div class="brief"><p><strong>Question:</strong> What trade-offs matter to Gen Z when choosing a job?</p><p><strong>Current stage:</strong> Questionnaire design. This page does not claim collected results or conclusions.</p></div></details>
+            </div>
+          </article>
         </div>
       </section>
 
-      <!-- ABOUT ME -->
-
-      <section class="section" id="about">
-
-        <div class="section-head">
-          <div>
-            <div class="eyebrow muted">02 / THE PERSON</div>
-
-            <h2 class="section-title">
-              A little about me<span style="color:var(--accent)">.</span>
-            </h2>
-          </div>
-        </div>
-
+      <section class="content-section" id="about" aria-labelledby="about-title">
+        <div class="section-top"><div><span class="micro muted">02 / BEHIND THE SCREEN</span><h2 id="about-title">A little about me<span style="color:var(--green)">.</span></h2></div></div>
         <div class="about-grid">
-
-          <p class="about-lead">
-            I like asking questions.
-            Data gives me new ways to explore them.
-          </p>
-
-          <div class="about-copy">
-
-            <p>
-              Hi, I'm Raffaele. I'm pursuing a Master's
-              degree in Data Science at the University
-              of Naples Federico II, following a Bachelor's
-              degree in Economics and IT Management.
-            </p>
-
-            <p>
-              My interests sit where
-              <strong>data, business and technology</strong>
-              meet. I enjoy understanding how things work,
-              finding patterns and turning curiosity into
-              practical analysis.
-              This site is a record of what I'm learning,
-              testing and building along the way.
-            </p>
-
-            <p>
-              I'm especially curious about the automotive
-              industry and how data can help us better
-              understand its transformation.
-            </p>
-
-            <div class="skills">
-              <span class="skill">Python</span>
-              <span class="skill">SQL</span>
-              <span class="skill">R</span>
-              <span class="skill">Statistics</span>
-              <span class="skill">Power BI</span>
-              <span class="skill">Excel</span>
+          <div class="about-left">I like asking questions.<br><span>Data helps me explore them.</span></div>
+          <div class="about-right">
+            <p>Hi, I'm Raffaele. I'm studying for a Master's degree in Data Science at the University of Naples Federico II, after a Bachelor's degree in Economics and IT Management.</p>
+            <p>I’m drawn to the space between <strong>data, technology and business</strong>: understanding how things work, asking better questions, and seeing how information can support real decisions. I've also worked with business data, KPIs and operational reporting.</p>
+            <p>I'm still learning, and that's the point of this website. It’s a growing record of the ideas I explore, the mistakes I learn from and the projects I build along the way. I'm especially curious about the automotive industry and the role of data in its transformation.</p>
+            <div class="timeline">
+              <div class="timeline-item"><div class="timeline-year">2026 — NOW</div><div><div class="timeline-name">MSc · Data Science</div><div class="timeline-meta">University of Naples Federico II · English-taught programme</div></div></div>
+              <div class="timeline-item"><div class="timeline-year">2022 — 2025</div><div><div class="timeline-name">BSc · Economics and IT Management</div><div class="timeline-meta">University of Salerno</div></div></div>
+              <div class="timeline-item"><div class="timeline-year">2026</div><div><div class="timeline-name">Data analysis &amp; billing support</div><div class="timeline-meta">Re Charge Energia · KPI tracking, Excel and operational data</div></div></div>
             </div>
-
           </div>
         </div>
       </section>
 
-      <!-- CONTACT -->
-
-      <section class="section contact" id="contact">
-
-        <div class="section-head">
-          <div>
-            <div class="eyebrow muted">03 / GET IN TOUCH</div>
-
-            <h2 class="section-title">
-              Let's connect<span style="color:var(--accent)">.</span>
-            </h2>
-          </div>
+      <section class="content-section" id="skills" aria-labelledby="skills-title">
+        <div class="section-top"><div><span class="micro muted">03 / MY TOOLKIT</span><h2 id="skills-title">Tools &amp; interests<span style="color:var(--green)">.</span></h2><p class="section-intro">Some tools I’ve used at work, others I’m learning at university. I care more about understanding the problem than collecting software names.</p></div></div>
+        <div class="skills-list">
+          <div class="skill-group"><span class="micro muted">01 / BUSINESS DATA</span><h3>Working with data</h3><p>Excel · KPI reporting · CRM systems · Data cleaning · Power BI</p></div>
+          <div class="skill-group"><span class="micro muted">02 / UNIVERSITY</span><h3>Learning the methods</h3><p>Python · SQL · R · Statistical Learning · Data analysis</p></div>
+          <div class="skill-group"><span class="micro muted">03 / CURIOSITY</span><h3>Where I want to go</h3><p>Machine Learning · Automotive Analytics · Product &amp; Business Intelligence</p></div>
         </div>
-
-        <p class="contact-text">
-          Good conversations start with a question.
-        </p>
-
-        <div class="contact-actions">
-
-          <a class="contact-link"
-             href="mailto:raffaeledlucawork@gmail.com">
-            EMAIL ME <span>↗</span>
-          </a>
-
-          <a class="contact-link"
-             href="https://www.linkedin.com/in/raffaele-pio-de-luca-6b696332b/"
-             target="_blank"
-             rel="noopener noreferrer">
-            LINKEDIN <span>↗</span>
-          </a>
-
-          <a class="contact-link"
-             href="https://github.com/raffaelepiodeluca"
-             target="_blank"
-             rel="noopener noreferrer">
-            GITHUB <span>↗</span>
-          </a>
-
-        </div>
+        <p class="skills-note">Tools and interests are listed separately to distinguish practical experience from topics I'm still studying.</p>
       </section>
+    </div>
 
-    </main>
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-layout">
+        <div><span class="micro" style="color:#b9cbb9">04 / KEEP THE CONVERSATION GOING</span><h2 id="contact-title">Have a question?<br><span>So do I.</span></h2><p>I'm always interested in learning from other people, exchanging ideas and hearing about meaningful student or internship opportunities.</p></div>
+        <div class="contact-links">
+          <a href="mailto:raffaeledlucawork@gmail.com">Send me an email <span class="arrow">↗</span></a>
+          <a href="https://www.linkedin.com/in/raffaele-pio-de-luca-6b696332b/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span class="arrow">↗</span></a>
+          <a href="https://github.com/raffaelepiodeluca" target="_blank" rel="noopener noreferrer">Explore my GitHub <span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <!-- FOOTER -->
-
-    <footer>
-      <span>
-        © <span id="year">2026</span> RAFFAELE PIO DE LUCA
-      </span>
-
-      <span>BUILT WITH CURIOSITY / NAPLES, ITALY</span>
-
-      <a href="#home">BACK TO TOP ↑</a>
-    </footer>
-
-  </div>
+  <footer class="footer"><div class="container footer-inner"><span>© <span id="year">2026</span> RAFFAELE PIO DE LUCA</span><span>BUILT WITH CURIOSITY · NAPLES, ITALY</span><a href="#home">BACK TO TOP ↑</a></div></footer>
 
   <script>
-    document.getElementById('year').textContent =
-      new Date().getFullYear();
+    // These controls filter the existing projects; they do not invent new content.
+    document.querySelectorAll('.filter').forEach(button => {
+      button.addEventListener('click', () => {
+        const selected = button.dataset.filter;
+        document.querySelectorAll('.filter').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        document.querySelectorAll('.project').forEach(project => {
+          project.hidden = selected !== 'all' && project.dataset.category !== selected;
+        });
+      });
+    });
+    const progress = document.getElementById('scroll-progress');
+    function updateProgress() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    }
+    window.addEventListener('scroll', updateProgress, {passive:true});
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Highlight the current section in the sticky menu.
+    if ('IntersectionObserver' in window) {
+      const links = [...document.querySelectorAll('.desktop-nav a')];
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+          }
+        }
+      }, {rootMargin:'-25% 0px -55% 0px'});
+      document.querySelectorAll('main section[id]').forEach(section => observer.observe(section));
+    }
   </script>
-
 </body>
 </html>
