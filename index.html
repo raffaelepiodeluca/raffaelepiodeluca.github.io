@@ -133,6 +133,87 @@
     @media(max-width:800px){.container{width:min(calc(100% - 40px),var(--max))}.header-inner{height:70px}.brand-name{display:none}.desktop-nav{gap:19px}.header-cta{display:none}.hero{grid-template-columns:1fr;gap:36px;padding:65px 0 80px}.hero h1{font-size:clamp(52px,9vw,76px)}.hero-foot{margin-top:30px}.portrait{width:min(100%,290px);min-height:340px;padding-right:15px;justify-self:start}.portrait-frame{height:330px;min-height:0}.portrait-side{right:0}.project-grid{grid-template-columns:1fr}.project-visual{height:265px}section.content-section{padding:72px 0}.about-grid{grid-template-columns:1fr;gap:25px}.about-left{max-width:580px}.skills-list{grid-template-columns:1fr 1fr}.contact-layout{grid-template-columns:1fr;gap:20px}}
     @media(max-width:520px){.container{width:calc(100% - 34px)}.desktop-nav{gap:13px}.desktop-nav a{font-size:11px}.hero{padding-top:47px}.hero h1{font-size:clamp(46px,12vw,64px)}.hero .lead{font-size:16px}.hero-foot{font-size:10px;flex-wrap:wrap}.portrait{min-height:320px;width:min(100%,275px)}.portrait-frame{min-height:0;height:305px}.portrait-counter{right:-2px;bottom:-14px;min-width:132px;padding:12px 15px}.portrait-counter strong{font-size:20px}.section-top{display:block}.section-side{display:none}.section-top h2{font-size:40px}.project-visual{height:220px}.project-body{padding:23px 20px}.project h3{font-size:22px}.skills-list{grid-template-columns:1fr}.skill-group{min-height:unset}.contact-section{padding:64px 0}.contact-section h2{font-size:51px}.footer-inner{flex-direction:column;align-items:flex-start}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  
+    /* Editorial refinement — portrait without a frame, richer project hierarchy */
+    :root{--paper:#f8f8f5;--white:#fffefa;--ink:#17201b;--muted:#626c65;--green:#3e654a;--line:#d3d9d2}
+    .site-header{background:rgba(248,248,245,.94);box-shadow:0 1px 0 rgba(23,32,27,.02)}
+    .header-inner{height:74px}
+    .brand-mark{background:transparent;color:var(--ink);border:1px solid var(--ink);width:32px;height:32px;font-size:11px}
+    .hero{grid-template-columns:minmax(0,1.3fr) minmax(265px,.7fr);gap:clamp(46px,6.6vw,112px);padding:94px 0 108px;min-height:590px}
+    .hero-copy{min-width:0}
+    .hero-eyebrow{display:flex;align-items:center;gap:11px;font-size:11px;letter-spacing:.13em;font-weight:800;color:var(--ink)}
+    .eyebrow-line{height:1px;width:25px;flex-shrink:0;background:var(--green)}
+    .hero-location{color:var(--muted);font-weight:600;letter-spacing:.08em}
+    .hero h1{font-size:clamp(56px,6vw,86px);line-height:1.04;letter-spacing:-.08em;margin:28px 0 26px;max-width:730px}
+    .hero h1 em{color:var(--green);font-style:normal}
+    .hero .lead{max-width:575px;font-size:17px;line-height:1.78;color:#566058}
+    .hero-actions{margin-top:30px}
+    .button-primary{padding:15px 19px;gap:20px}
+    .hero-foot{margin-top:51px;font-size:10px;letter-spacing:.08em}
+    .portrait{position:relative;display:flex;flex-direction:column;align-items:center;justify-self:center;gap:20px;width:min(100%,354px);min-height:0;margin:0;padding:0}
+    .portrait-visual{position:relative;width:min(100%,354px);aspect-ratio:1/1;border-radius:50%;overflow:hidden;background:#d6d3ca;isolation:isolate}
+    .portrait-photo{display:block;position:static;width:100%;height:100%;object-fit:cover;object-position:center 36%;filter:none}
+    .portrait-caption{display:flex;align-items:center;justify-content:center;gap:9px;font-size:10px;letter-spacing:.15em;font-weight:800;color:var(--muted);text-align:center}
+    .caption-dot{height:6px;width:6px;border-radius:50%;background:var(--green);flex-shrink:0}
+    /* Make projects read like a curated editorial portfolio rather than separate slides */
+    .section-top h2{font-size:clamp(38px,4.35vw,62px)}
+    .section-intro{max-width:530px;font-size:15px}
+    .filter{border-radius:24px;padding:10px 17px}
+    .filter[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
+    .project-grid{column-gap:28px;row-gap:36px}
+    .project{background:transparent;border:none;border-bottom:1px solid var(--line);overflow:visible;transform:none;box-shadow:none;transition:none;padding-bottom:15px}
+    .project:hover{transform:none;box-shadow:none;border-color:var(--line)}
+    .project-visual{height:255px}
+    .project-visual svg{max-width:420px}
+    .project-body{padding:23px 0 24px}
+    .project-labels{margin-bottom:16px}
+    .project-status{border:none;background:none;padding:0;color:#637c67;font-size:10px}
+    .project h3{font-size:27px}
+    .project details{margin-top:23px}
+    .project-grid > .project:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:0;padding:0;background:var(--white);border:1px solid var(--line)}
+    .project-grid > .project:first-child .project-visual{height:360px;min-height:100%}
+    .project-grid > .project:first-child .project-body{padding:42px clamp(28px,4vw,60px);display:flex;flex-direction:column;justify-content:center}
+    .project-grid > .project:first-child h3{font-size:clamp(30px,3vw,42px);line-height:1.09}
+    .project-grid > .project:first-child .project-desc{font-size:15px;max-width:380px}
+    .project-grid > .project:first-child .project-status{align-self:flex-start}
+    .skills-list{gap:20px}
+    .skill-group{background:transparent;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);min-height:0;padding:26px 8px 26px 0}
+    .skill-group h3{font-size:21px}
+    .skill-group p{font-size:14px}
+    .contact-section{background:#1b2921}
+    .footer{background:#1b2921}
+    @media(max-width:1100px){
+      .hero{gap:42px}
+      .portrait{min-height:0}
+      .portrait-visual{width:min(100%,315px)}
+    }
+    @media(max-width:800px){
+      .hero{grid-template-columns:1fr;gap:42px;min-height:0;padding:72px 0 80px}
+      .hero h1{font-size:clamp(50px,9vw,76px)}
+      .portrait{width:min(100%,300px);justify-self:start;align-items:flex-start}
+      .portrait-visual{width:100%}
+      .portrait-caption{justify-content:flex-start}
+      .project-grid > .project:first-child{grid-column:auto;display:block}
+      .project-grid > .project:first-child .project-visual{height:280px;min-height:0}
+      .project-grid > .project:first-child .project-body{padding:27px}
+      .project-grid > .project:first-child h3{font-size:29px}
+    }
+    @media(max-width:520px){
+      .hero{padding:55px 0 65px;gap:32px}
+      .hero h1{font-size:clamp(44px,11vw,60px)}
+      .hero .lead{font-size:16px}
+      .hero-location{display:none}
+      .hero-foot{margin-top:33px}
+      .portrait{width:min(100%,264px)}
+      .project-grid{row-gap:30px}
+      .project-grid > .project:first-child .project-visual{height:230px}
+      .project-grid > .project:first-child .project-body{padding:22px}
+      .project-visual{height:215px}
+      .project-body{padding-top:20px}
+      .project h3{font-size:24px}
+      .skills-list{gap:0}
+    }
+
   </style>
 </head>
 <body>
@@ -156,27 +237,22 @@
   <main>
     <div class="container">
       <section class="hero" id="home" aria-labelledby="hero-title">
-        <div>
-          
+        <div class="hero-copy">
+          <div class="hero-eyebrow"><span class="eyebrow-line"></span> HI, I'M RAFFAELE <span class="hero-location">/ NAPLES, ITALY</span></div>
           <h1 id="hero-title">Curious by<br><em>nature.</em><br>Driven by data.</h1>
-          <p class="lead">I'm Raffaele. I like starting with a question, getting lost in the data, and finding something worth sharing. This is where I keep track of what I'm learning and building.</p>
+          <p class="lead">I'm a Data Science master's student exploring the intersection of data, business and technology. This is a home for the questions, ideas and projects I develop along the way.</p>
           <div class="hero-actions">
-            <a href="#projects" class="button-primary">Explore projects <span class="arrow">↗</span></a>
-            <a href="#about" class="button-link">Get to know me <span class="arrow">↗</span></a>
+            <a href="#projects" class="button-primary">Discover my projects <span class="arrow">↗</span></a>
+            <a href="#about" class="button-link">A little about me <span class="arrow">↗</span></a>
           </div>
-          <div class="hero-foot"><span>MSC DATA SCIENCE · FEDERICO II</span><span class="dot"></span><span>NAPLES, ITALY</span></div>
+          <div class="hero-foot"><span>MSC DATA SCIENCE · FEDERICO II</span><span class="dot"></span><span>LEARNING IN PUBLIC</span></div>
         </div>
-        <div class="portrait">
-          <!-- Portrait stored in assets/profile.jpg -->
-          <div class="portrait-frame">
-            <div class="portrait-pattern"></div>
-            <span class="portrait-monogram" aria-hidden="true">RP</span>
-            <img class="portrait-photo" src="assets/profile.jpg" alt="Portrait of Raffaele Pio De Luca" onerror="this.hidden=true" loading="eager">
-            <span class="portrait-tag">LEARNING IN PUBLIC / 2026</span>
+        <figure class="portrait" aria-label="Portrait of Raffaele Pio De Luca">
+          <div class="portrait-visual">
+            <img class="portrait-photo" src="assets/profile.jpg?v=2" alt="Raffaele Pio De Luca" width="1000" height="1000" loading="eager" fetchpriority="high">
           </div>
-          <span class="portrait-side">A PERSONAL JOURNEY, NOT A FINISHED STORY</span>
-          <div class="portrait-counter"><strong>01 → ∞</strong><span>ONE QUESTION AT A TIME</span></div>
-        </div>
+          <figcaption class="portrait-caption"><span class="caption-dot" aria-hidden="true"></span> ONE QUESTION AT A TIME.</figcaption>
+        </figure>
       </section>
 
       <section class="content-section" id="projects" aria-labelledby="projects-title">
