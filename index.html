@@ -139,7 +139,7 @@
     .site-header{background:rgba(248,248,245,.94);box-shadow:0 1px 0 rgba(23,32,27,.02)}
     .header-inner{height:74px}
     .brand-mark{background:transparent;color:var(--ink);border:1px solid var(--ink);width:32px;height:32px;font-size:11px}
-    .hero{grid-template-columns:minmax(0,1.3fr) minmax(265px,.7fr);gap:clamp(46px,6.6vw,112px);padding:94px 0 108px;min-height:590px}
+    .hero{grid-template-columns:minmax(0,1.3fr) minmax(265px,.7fr);gap:clamp(46px,6.6vw,112px);padding:30px 0 78px;min-height:0}
     .hero-copy{min-width:0}
     .hero-eyebrow{display:flex;align-items:center;gap:11px;font-size:11px;letter-spacing:.13em;font-weight:800;color:var(--ink)}
     .eyebrow-line{height:1px;width:25px;flex-shrink:0;background:var(--green)}
@@ -188,7 +188,7 @@
       .portrait-visual{width:min(100%,315px)}
     }
     @media(max-width:800px){
-      .hero{grid-template-columns:1fr;gap:42px;min-height:0;padding:72px 0 80px}
+      .hero{grid-template-columns:1fr;gap:42px;min-height:0;padding:35px 0 70px}
       .hero h1{font-size:clamp(50px,9vw,76px)}
       .portrait{width:min(100%,300px);justify-self:start;align-items:flex-start}
       .portrait-visual{width:100%}
@@ -199,7 +199,7 @@
       .project-grid > .project:first-child h3{font-size:29px}
     }
     @media(max-width:520px){
-      .hero{padding:55px 0 65px;gap:32px}
+      .hero{padding:26px 0 60px;gap:32px}
       .hero h1{font-size:clamp(44px,11vw,60px)}
       .hero .lead{font-size:16px}
       .hero-location{display:none}
@@ -227,7 +227,6 @@
         <a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
       </nav>
       <div class="header-right">
-        <span class="availability">Open to learning &amp; opportunities</span>
         <a href="mailto:raffaeledlucawork@gmail.com" class="header-cta">Get in touch <span class="arrow">↗</span></a>
       </div>
     </div>
@@ -238,7 +237,7 @@
     <div class="container">
       <section class="hero" id="home" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="hero-eyebrow"><span class="eyebrow-line"></span> HI, I'M RAFFAELE <span class="hero-location">/ NAPLES, ITALY</span></div>
+          <div class="hero-eyebrow">HI, I'M RAFFAELE <span class="hero-location">/ NAPLES, ITALY</span></div>
           <h1 id="hero-title">Curious by<br><em>nature.</em><br>Driven by data.</h1>
           <p class="lead">I'm a Data Science master's student exploring the intersection of data, business and technology. This is a home for the questions, ideas and projects I develop along the way.</p>
           <div class="hero-actions">
@@ -251,7 +250,6 @@
           <div class="portrait-visual">
             <img class="portrait-photo" src="assets/profile.jpg?v=2" alt="Raffaele Pio De Luca" width="1000" height="1000" loading="eager" fetchpriority="high">
           </div>
-          <figcaption class="portrait-caption"><span class="caption-dot" aria-hidden="true"></span> ONE QUESTION AT A TIME.</figcaption>
         </figure>
       </section>
 
