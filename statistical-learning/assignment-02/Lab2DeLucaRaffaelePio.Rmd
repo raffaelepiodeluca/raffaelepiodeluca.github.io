@@ -1,0 +1,432 @@
+---
+title: "L17 — Evaluative Exercise 2"
+subtitle: "Block 2 · Probability · In-class exercise"
+author: "Raffaele Pio De Luca"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.align = "center")
+```
+
+# The data {-}
+
+`L17_transactions.csv` records 12,000 card transactions collected over sixty days
+by a payment processor, 200 on each day. Each transaction was audited afterwards,
+so its true status is known; independently of the audit, an automatic detector had
+raised, or not raised, an alert at the moment of payment.
+
+| Column | Meaning |
+|---|---|
+| `txn_id` | Identifier of the transaction |
+| `day` | Day of the window, 1 to 60 |
+| `minute` | Minute of the day at which the payment was made, 0 to 1439 |
+| `weekend` | Whether the day was a weekend day |
+| `channel` | `web` (online), `app` (mobile app) or `pos` (card terminal in a shop) |
+| `amount` | Amount of the transaction, in euros |
+| `fraud` | 1 if the audit found the transaction fraudulent |
+| `alert` | 1 if the detector raised an alert |
+
+Throughout, one transaction is drawn at random from the 12,000. The exercises
+use five events:
+
+| Event | The transaction… | In the file |
+|---|---|---|
+| $F$ | is fraudulent | `fraud == 1` |
+| $A$ | raised an alert | `alert == 1` |
+| $W$ | came from the web channel | `channel == "web"` |
+| $S$ | came from a card terminal in a shop | `channel == "pos"` |
+| $E$ | occurred on a weekend day | `weekend == "yes"` |
+
+$F^c$ and $A^c$ are the complements of $F$ and $A$: the transaction is honest, no
+alert was raised. The prevalence of fraud is $\pi = P(F)$.
+
+The detector was certified on a separate set, where it was found that
+$P(A \mid F) = 0.92$ (sensitivity) and $P(A^c \mid F^c) = 0.97$
+(specificity).
+
+Four exercises. Fill the chunks; the questions that close each one are there for
+you to check your own understanding, and are not handed in.
+
+```{r import}
+tx <- read.csv("L17_transactions.csv", stringsAsFactors = FALSE)
+
+str(tx)
+```
+
+---
+
+# Exercise 1 — Conditioning and independence
+
+Estimate probabilities by relative frequencies in the file.
+
+1. Compute $P(A)$ and the conditional probabilities $P(A \mid W)$ and
+   $P(A \mid S)$.
+2. Check the product rule on two pairs of events: compare $P(A \cap W)$ with
+   $P(A)\,P(W)$, and $P(A \cap E)$ with $P(A)\,P(E)$. For each pair compute the
+   difference between the two, and the same difference as a percentage of the
+   product — for the first pair, $100\,[P(A \cap W) - P(A)P(W)] \,/\, [P(A)P(W)]$.
+
+```{r ex1}
+# your code here
+# Define the events
+A <- tx$alert == 1
+W <- tx$channel == "web"
+S <- tx$channel == "pos"
+E <- tx$weekend == "yes"
+
+# Point 1: marginal and conditional probabilities
+P_A <- mean(A)
+P_A_given_W <- mean(A[W])
+P_A_given_S <- mean(A[S])
+
+P_A
+P_A_given_W
+P_A_given_S
+
+# Point 2: product rule for A and W
+P_W <- mean(W)
+P_AW <- mean(A & W)
+product_AW <- P_A * P_W
+diff_AW <- P_AW - product_AW
+pct_diff_AW <- 100 * diff_AW / product_AW
+
+# Product rule for A and E
+P_E <- mean(E)
+P_AE <- mean(A & E)
+product_AE <- P_A * P_E
+diff_AE <- P_AE - product_AE
+pct_diff_AE <- 100 * diff_AE / product_AE
+
+data.frame(
+  Pair = c("A and W", "A and E"),
+  Joint = c(P_AW, P_AE),
+  Product = c(product_AW, product_AE),
+  Difference = c(diff_AW, diff_AE),
+  Percent_difference = c(pct_diff_AW, pct_diff_AE)
+)
+```
+
+> **(a)** One of the two differences is the smaller. Is it still the smaller once
+> each is expressed as a percentage of its own product?
+Yes. The alert–weekend pair has the smaller absolute difference, and it remains slightly smaller when each difference is expressed as a percentage of its own product: about 7.11% compared with 7.42% for the alert–web pair.
+>
+> **(b)** Neither pair satisfies the product rule exactly. Does that prove that
+> $A$ and $E$ are dependent? If not, what would be needed to decide?
+No. A deviation from the product rule in the observed sample does not by itself prove population dependence, because sampling variability can produce small differences even when the events are independent. An inferential procedure would be required to assess whether the observed deviation provides sufficient evidence of dependence
+
+---
+
+# Exercise 2 — Bayes' theorem and the diagnostic quantities
+
+1. Build the 2×2 table of `fraud` by `alert`. From it estimate the sensitivity,
+   the specificity and the prevalence $\pi$ on this portfolio, compare the first
+   two with the certified 0.92 and 0.97, and count the false alarms and the frauds
+   that raised no alert.
+2. Using the **certified** values and the prevalence you have just estimated,
+   compute $P(A)$ from the law of total probability
+   $$P(A) = P(A \mid F)P(F) + P(A \mid F^c)P(F^c),$$
+   where $P(A \mid F^c) = 1 - 0.97$ and $P(F^c) = 1 - \pi$,
+   and then the positive predictive value $P(F \mid A)$ from Bayes' theorem.
+   Compare it with the value read directly off the table.
+
+```{r ex2}
+# Point 1: 2x2 table
+tab <- table(Fraud = tx$fraud, Alert = tx$alert)
+tab
+
+# Estimated quantities from the portfolio
+pi <- mean(tx$fraud == 1)
+
+sensitivity <- mean(
+  tx$alert[tx$fraud == 1] == 1
+)
+
+specificity <- mean(
+  tx$alert[tx$fraud == 0] == 0
+)
+
+false_alarms <- sum(
+  tx$fraud == 0 & tx$alert == 1
+)
+
+missed_frauds <- sum(
+  tx$fraud == 1 & tx$alert == 0
+)
+
+data.frame(
+  Quantity = c("Prevalence", "Sensitivity", "Specificity",
+               "False alarms", "Missed frauds"),
+  Value = c(pi, sensitivity, specificity,
+            false_alarms, missed_frauds)
+)
+
+# Point 2: certified detector performance
+cert_sensitivity <- 0.92
+cert_specificity <- 0.97
+
+# P(A | F^c): false-positive rate
+false_positive_rate <- 1 - cert_specificity
+
+# Law of total probability
+P_A_cert <- cert_sensitivity * pi +
+            false_positive_rate * (1 - pi)
+
+# Bayes' theorem: positive predictive value P(F | A)
+PPV_bayes <- cert_sensitivity * pi / P_A_cert
+
+# Direct value from the observed 2x2 table
+PPV_direct <- mean(
+  tx$fraud[tx$alert == 1] == 1
+)
+
+data.frame(
+  Quantity = c("P(A) from certified values",
+               "PPV from Bayes",
+               "PPV directly from table"),
+  Value = c(P_A_cert, PPV_bayes, PPV_direct)
+)
+
+```
+
+> **(a)** State in words the difference between $P(A \mid F)$ and $P(F \mid A)$,
+> and give both numbers.
+(P(A \mid F)) is the sensitivity: the probability that the detector raises an alert given that the transaction is actually fraudulent. In the observed portfolio it is about 93.65%.(P(F \mid A)) is the positive predictive value: the probability that a transaction is actually fraudulent given that an alert was raised. From the observed table it is about 32.48% (and about 32.92% using Bayes’ theorem with the certified sensitivity and specificity).
+>
+> **(b)** Using the counts of point 1, explain why the false alarms outnumber the
+> true ones.
+ False alarms outnumber true alerts because fraud is rare. There are 11,811 honest transactions but only 189 fraudulent transactions. Therefore, even a small false-positive rate applied to the much larger honest group produces many false alarms: 368 false alarms versus 177 true alerts.
+
+---
+
+# Exercise 3 — Two discrete models, and a continuous one
+
+1. Let $X$ be the number of fraudulent transactions among 200 independent ones,
+   each fraudulent with probability $\pi$ (the prevalence estimated above). Give
+   the distribution of $X$, compute $P(X = 0)$ and $P(X \le 2)$ with `dbinom` and
+   `pbinom` and $E(X)$ and $\mathrm{Var}(X)$ from their formulas; then recompute
+   the two probabilities under the Poisson model with the same mean, $200\pi$, and
+   compare.
+2. Count the alerts raised on each of the sixty days,
+   `tapply(tx$alert, tx$day, sum)`, and compute their mean and variance.
+3. Let $T$ be the waiting time in minutes between one alert and the next within a
+   day. The observed waiting times are extracted by
+
+   ```r
+   gap <- c()
+   for (d in 1:60) {
+     minutes <- sort(tx$minute[tx$alert == 1 & tx$day == d])
+     gap    <- c(gap, diff(minutes))
+   }
+   ```
+
+   Compute the mean $\bar t$ and the standard deviation of `gap`, and estimate
+   the rate of the exponential, in alerts per minute, by $\hat\lambda = 1/\bar t$.
+   Then estimate $P(T > 100)$ and $P(T > 200 \mid T > 100)$ by relative
+   frequencies among the gaps, and compute the model value $e^{-100\hat\lambda}$.
+
+```{r ex3}
+# Point 1: Binomial model
+n <- 200
+p <- pi
+
+P_binom_0 <- dbinom(0, size = n, prob = p)
+P_binom_le2 <- pbinom(2, size = n, prob = p)
+
+E_binom <- n * p
+Var_binom <- n * p * (1 - p)
+
+# Poisson approximation with the same mean
+lambda <- n * p
+
+P_pois_0 <- dpois(0, lambda = lambda)
+P_pois_le2 <- ppois(2, lambda = lambda)
+
+data.frame(
+  Quantity = c("P(X = 0)", "P(X <= 2)"),
+  Binomial = c(P_binom_0, P_binom_le2),
+  Poisson = c(P_pois_0, P_pois_le2)
+)
+
+E_binom
+Var_binom
+lambda
+
+# Point 2: alerts per day
+daily_alerts <- tapply(tx$alert, tx$day, sum)
+
+mean_daily_alerts <- mean(daily_alerts)
+var_daily_alerts <- var(daily_alerts)
+
+mean_daily_alerts
+var_daily_alerts
+
+# Point 3: waiting times between alerts within each day
+gap <- c()
+
+for (d in 1:60) {
+  minutes <- sort(tx$minute[tx$alert == 1 & tx$day == d])
+  gap <- c(gap, diff(minutes))
+}
+
+mean_gap <- mean(gap)
+sd_gap <- sd(gap)
+
+lambda_hat <- 1 / mean_gap
+
+# Empirical probabilities
+P_gap_gt100 <- mean(gap > 100)
+P_gap_gt200_given_gt100 <- sum(gap > 200) / sum(gap > 100)
+
+# Exponential model probability
+P_model_gt100 <- exp(-100 * lambda_hat)
+
+data.frame(
+  Quantity = c("Mean gap", "SD gap", "Estimated lambda",
+               "P(T > 100) empirical",
+               "P(T > 200 | T > 100) empirical",
+               "exp(-100 * lambda_hat)"),
+  Value = c(mean_gap, sd_gap, lambda_hat,
+            P_gap_gt100, P_gap_gt200_given_gt100,
+            P_model_gt100)
+)
+
+```
+
+> **(a)** Which of the Binomial and the Poisson is the exact distribution of $X$,
+> and under what conditions is the other a good approximation to it?
+The Binomial distribution is the exact model for (X), because (X) counts the number of fraudulent transactions among a fixed number of 200 independent binary trials with the same fraud probability (\pi).The Poisson distribution is an approximation. It is appropriate when (n) is large and (p) is small, using (\lambda=np). Here (\lambda=3.15), and the Binomial and Poisson probabilities are very close.
+>
+> **(b)** Which property of the Poisson do the mean and the variance of the daily
+> counts support?
+The daily alert counts have a mean of about 9.08 and a variance of about 9.20. Their similarity is consistent with the Poisson property (E(X)=Var(X)=\lambda)
+>
+> **(c)** The three quantities of point 3 are close to one another. Which property
+> of the exponential distribution does that illustrate, and what does it mean for
+> an operator who has already waited 100 minutes?
+The result illustrates the memoryless property of the Exponential distribution. Therefore, for an operator who has already waited 100 minutes, the probability of waiting at least another 100 minutes is the same as the original probability of waiting more than 100 minutes. The time already elapsed does not make the next alert “due”.
+
+
+
+---
+
+# Exercise 4 — Sampling distribution of the mean
+
+Treat the 12,000 transactions as the population, so that $\mu$ and $\sigma$ of
+`amount` are known parameters rather than estimates.
+
+1. Compute $\mu$, $\sigma$, the median and the skewness
+   $\frac{1}{N}\sum_i \big((y_i - \mu)/\sigma\big)^3$, where $y_1, \dots, y_N$
+   are the $N = 12{,}000$ amounts. Take $\sigma$ from `sd()`: with $N$ this large
+   its divisor $N - 1$ makes no visible difference.
+2. For $n = 5$, $n = 30$ and $n = 100$, draw 2000 samples and keep the mean of
+   each — `replicate(2000, mean(sample(tx$amount, 5)))` — and compare the standard
+   deviation of the 2000 means with $\sigma/\sqrt{n}$. Draw the four histograms
+   together with `par(mfrow = c(2, 2))`: the amounts, and the means for the three
+   sample sizes.
+3. Let $\hat{\pi}$ be the proportion of fraudulent transactions in a random
+   sample of $n$ of the 12,000, whose prevalence $\pi$ is known. Compute the
+   standard error $\sqrt{\pi(1-\pi)/n}$ for $n = 200$ and $n = 1000$, and check
+   the conditions $n\pi \ge 10$ and $n(1-\pi) \ge 10$ in both cases.
+
+```{r ex4, fig.height=6}
+# Point 1: treat all 12,000 amounts as the population
+mu <- mean(tx$amount)
+sigma <- sd(tx$amount)
+med <- median(tx$amount)
+
+skewness <- mean(
+  ((tx$amount - mu) / sigma)^3
+)
+
+data.frame(
+  Quantity = c("Mean (mu)", "SD (sigma)", "Median", "Skewness"),
+  Value = c(mu, sigma, med, skewness)
+)
+
+# Point 2: simulate sampling distributions of the mean
+set.seed(123)
+
+means_5 <- replicate(
+  2000,
+  mean(sample(tx$amount, 5))
+)
+
+means_30 <- replicate(
+  2000,
+  mean(sample(tx$amount, 30))
+)
+
+means_100 <- replicate(
+  2000,
+  mean(sample(tx$amount, 100))
+)
+
+comparison_means <- data.frame(
+  n = c(5, 30, 100),
+  Simulated_SD = c(
+    sd(means_5),
+    sd(means_30),
+    sd(means_100)
+  ),
+  Theoretical_SE = c(
+    sigma / sqrt(5),
+    sigma / sqrt(30),
+    sigma / sqrt(100)
+  )
+)
+
+comparison_means
+
+# Histograms
+par(mfrow = c(2, 2))
+
+hist(tx$amount,
+     main = "Transaction amounts",
+     xlab = "Amount")
+
+hist(means_5,
+     main = "Sample means: n = 5",
+     xlab = "Mean")
+
+hist(means_30,
+     main = "Sample means: n = 30",
+     xlab = "Mean")
+
+hist(means_100,
+     main = "Sample means: n = 100",
+     xlab = "Mean")
+
+par(mfrow = c(1, 1))
+
+# Point 3: standard error of the sample proportion
+SE_prop_200 <- sqrt(pi * (1 - pi) / 200)
+SE_prop_1000 <- sqrt(pi * (1 - pi) / 1000)
+
+# Normal-approximation checks
+conditions <- data.frame(
+  n = c(200, 1000),
+  SE = c(SE_prop_200, SE_prop_1000),
+  n_pi = c(200 * pi, 1000 * pi),
+  n_one_minus_pi = c(200 * (1 - pi),
+                     1000 * (1 - pi))
+)
+
+conditions
+
+```
+
+> **(a)** How does the standard deviation of the sample means behave as $n$ goes
+> from 5 to 100, and what law does that follow?The standard deviation of the sample means decreases as the sample size increases. It follows the square-root law, so increasing (n) makes the sampling distribution narrower and the sample mean more precise. To halve the standard error, the sample size must be quadrupled.
+>
+> **(b)** At $n = 5$ the means are still visibly skewed. Is that consistent with
+> the Central Limit Theorem?
+Yes. This is consistent with the Central Limit Theorem. The CLT is an asymptotic result: the sampling distribution of the mean approaches a Normal distribution as (n) increases. Since the transaction amounts are strongly right-skewed, with skewness about 4.73, (n=5) is too small for the sampling distribution of the mean to look approximately Normal.
+>
+> **(c)** For which of the two sample sizes of point 3 is the Normal approximation
+> to $\hat{\pi}$ admissible, and what would you use for the other?
+For (n=1000), the Normal approximation to (\hat{\pi}) is admissible because respecxt the conditions. For (n=200), (n\pi=3.15<10), so the condition fails. In that case the exact Binomial distribution should be used instead of the Normal approximation.
