@@ -1,0 +1,468 @@
+---
+title: "L09 — Evaluative Exercise 1"
+subtitle: "Block 1 · Descriptive Statistics · In-class exercise"
+author: "Emiliano del Gobbo"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+    math_method: mathml
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.align = "center")
+```
+
+# The data
+
+`L09_workshops.csv` records one month of activity for the 320 artisan workshops
+that belong to a regional consortium. Every statement made below describes these
+320 workshops exactly: nothing is inferred about workshops outside the file.
+
+| Column | Meaning |
+|---|---|
+| `workshop_id` | Identifier of the workshop |
+| `province_code` | Province of registration, coded 1 to 4 |
+| `craft` | Craft practised: Ceramics, Leather, Woodwork, Textiles |
+| `qualification` | Level held by the head of the workshop: Apprentice, Craftsman, Master |
+| `years_active` | Completed years the workshop has been active |
+| `price_per_piece` | List price of a piece, averaged over the workshop's catalogue, in euros |
+| `pieces_sold` | Pieces sold during the month |
+| `quality_score` | Consortium quality score for the month, from 1 to 5 |
+| `monthly_revenue` | Total takings for the month, in euros: sales net of discounts, plus commissions, courses and repairs |
+| `exports` | Whether the workshop sold abroad during the month |
+
+Because of discounts on one side and non-sales income on the other,
+`monthly_revenue` is not the product of `price_per_piece` and `pieces_sold`.
+
+Four exercises. Fill the chunks; the questions that close each one are there for
+you to check your own understanding, and are not handed in.
+
+```{r import}
+workshops <- read.csv("L09_workshops.csv", stringsAsFactors = FALSE)
+
+str(workshops)
+```
+
+---
+
+# Exercise 1 — Measurement scales, position and shape
+
+1. Run `summary()` on the data frame and identify the column with missing values
+   and how many there are.
+2. Compute `mean(workshops$province_code)`. Then convert `qualification` into an
+   **ordered** factor with its levels in the correct order and check it with
+   `table()`.
+3. Compute mean, median and the five-number summary of `monthly_revenue`, and the
+   sample skewness $\frac{1}{n}\sum_i z_i^3$, where $z_i$ is the standardized
+   variable computed with `mean()` and `sd()`.
+4. Recompute mean and median after removing the largest workshop, with
+   `workshops$monthly_revenue[-which.max(workshops$monthly_revenue)]`, and compare
+   the two displacements.
+
+```{r ex1}
+# your code here
+summary(workshops)
+mean_prov<-mean(data$province_code)
+mean_prov#but in this case the mean doesn't give a useful outcome because we talking abaout code of province.
+
+#convert `qualification` into an order fcator
+qualification<-factor(
+  workshops$qualification,
+  levels = c("Apprentice","Craftsman","Master"),
+  ordered = TRUE
+)
+
+frequenze<-table(qualification) ## ordinal variable
+frequenze
+#mean, median and the five-number summary of `monthly_revenue`
+mean_monthly<-mean(workshops$monthly_revenue)
+median_monthly<-median(workshops$monthly_revenue)
+fivenum(workshops$monthly_revenue)
+#i created dataframe for fivenum 
+five_values <- fivenum(workshops$monthly_revenue)
+
+five_number_df <- data.frame(
+  Measure = c("Minimum", "Q1", "Median", "Q3", "Maximum"),
+  Value = five_values
+)
+
+five_number_df #we have each measures 
+###
+##skewness
+#create the formula of z
+z <- (workshops$monthly_revenue -
+        mean(workshops$monthly_revenue)) /
+  sd(workshops$monthly_revenue)
+
+mean(z^3)
+#=1.06 it means that it is right-skewed
+#we can also see above compare mean and median , infact mean>median
+#R calculates the mean of province_code because it sees those values as integers.
+#R does not know that the numbers are actually just labels.
+#A positive skewness and the fact that mean > median indicate a right-skewed distribution.
+#
+rev_no_max <-
+workshops$monthly_revenue[
+  -which.max(workshops$monthly_revenue)
+]
+
+mean(rev_no_max)
+median(rev_no_max)
+#Mean changes by ≈ 52.34.   -> mean is sensitive to extreme values.
+#Median changes by ≈ 7.08.  -> the median focuses primarily on position, so it is much more robust
+
+```
+
+> **(a)** Classify `province_code`, `qualification`, `years_active` and
+> `monthly_revenue` on the four measurement scales, and state for each the highest
+> admissible measure of centre. Why did R return a number for the mean of
+> `province_code`?
+###answer -> province_code is nominal because the numbers are only labels used to identify provinces; they do not represent real quantities. For nominal variables, only equality and inequality are meaningful, so the appropriate measure of centre is the mode. qualification is ordinal because its categories have a natural order, so the median is admissible. years_active and monthly_revenue are ratio-scale quantitative variables because they have a meaningful zero and meaningful ratios, so the mean is admissible.
+R returned a number for the mean of province_code because the variable is stored as integers. R sees numeric values and can mathematically calculate their average, but that does not make the result statistically meaningful.
+> **(b)** What does the sign of the skewness, together with the relative position
+> of mean and median, say about the distribution of the revenue?
+###answer -> The skewness is positive, so the revenue distribution is right-skewed. This is also consistent with the fact that the mean is greater than the median. It means that most workshops have lower or moderate revenues, while a smaller number of workshops have very high revenues, creating a long tail on the right side of the distribution.
+> **(c)** Which of the two summaries moved when the largest workshop was removed,
+> and which property accounts for it? 
+both moved when the largest workshop was removed but the mean moved much more than the median
+The mean is sensitive to extreme values, because every observation contributes directly to its calculation. The median is robust, because it depends mainly on the position of the observations rather than their exact magnitude..
+---
+
+# Exercise 2 — Variability and concentration
+
+1. Compute the standard deviation and the IQR of `monthly_revenue`, and the
+   coefficient of variation $s/\bar{x}$ of `monthly_revenue`, `pieces_sold` and
+   `price_per_piece`.
+2. For $k = 1.5, 2, 3$, compute the observed proportion of values within $k$
+   standard deviations of the mean and compare it with the Bienaymé–Chebyshev
+   bound $1 - 1/k^2$.
+3. Draw the Lorenz curve of `monthly_revenue` and compute the Gini index as twice
+   the area between the diagonal and the curve:
+
+```r
+x <- sort(workshops$monthly_revenue)
+p <- (0:length(x)) / length(x)          # cumulative share of workshops
+q <- c(0, cumsum(x)) / sum(x)           # cumulative share of total revenue
+plot(p, q, type = "l"); abline(0, 1, lty = 2)
+
+area <- sum(diff(p) * (head(q, -1) + tail(q, -1)) / 2)
+1 - 2 * area
+```
+
+   Read off the share of the total taken by the poorer half and by the top decile.
+
+4. Draw the histogram of `monthly_revenue` with `breaks = 10` and with
+   `breaks = 60`. Assign each call to an object and report, for both, the number
+   of classes actually drawn, `length(h$counts)`, and their width,
+   `diff(h$breaks)[1]`.
+
+```{r ex2, fig.height=4}
+# your code here
+sd_revenue <- sd(workshops$monthly_revenue)
+iqr_revenue <- IQR(workshops$monthly_revenue)
+
+sd_revenue
+iqr_revenue
+cv_revenue <-
+  sd(workshops$monthly_revenue) /
+  mean(workshops$monthly_revenue)
+cv_pieces <-
+  sd(workshops$pieces_sold) /
+  mean(workshops$pieces_sold)
+cv_price <-
+  sd(workshops$price_per_piece) /
+  mean(workshops$price_per_piece)
+cv_revenue
+cv_pieces
+cv_price
+#monthly revenue has the greatest relative variability
+###2
+x <- workshops$monthly_revenue
+#calculate mean and sd
+m <- mean(x)
+s <- sd(x)
+#k
+k <- c(1.5, 2, 3)
+#theoretical chebyschev bound 
+chebyshev_bound <- 1 - 1 / k^2
+chebyshev_bound
+#the outcome it means : each k give minimum garanteed :
+#k=1.5 -> 55%; k= 2 -> 75%, k=3-> 88.89%
+#Now we have to see what happened with our data
+#i used to supply function for calculate each values
+observed <- sapply(
+  k,
+  function(k_value) {
+    mean(abs(x - m) <= k_value * s)
+  }
+)
+
+observed
+#and created a table for the results 
+chebyshev_table <- data.frame(
+  k = k,
+  Chebyshev_bound = chebyshev_bound,
+  Observed = observed
+)
+
+chebyshev_table
+#####The observed proportions are greater than the minimum proportions guaranteed by Chebyshev's inequality.
+####3 LORENZ CURVE
+x <- sort(workshops$monthly_revenue) #lowest revenue to highest revenue
+p <- (0:length(x)) / length(x) #cumulative share of workshops
+q <- c(0, cumsum(x)) / sum(x) #cumulative share of total revenue
+#graphic 
+
+{
+  plot(
+    p,
+    q,
+    type = "l",
+    xlab = "Cumulative share of workshops",
+    ylab = "Cumulative share of revenue",
+    col = "blue",
+    main = "Lorenz Curve"
+  )
+
+  abline(
+    a = 0,
+    b = 1,
+    lty = 2,
+    col="brown"
+  )
+}
+
+
+#calculate the Gini Index
+area <- sum(
+  diff(p) *
+  (head(q, -1) + tail(q, -1)) / 2 #area under the lorenz curve
+)
+gini <- 1 - 2 * area
+
+gini #The Gini index of about 0.30 indicates a moderate concentration of monthly revenue among workshops.
+##Poorer half
+#we have 320 units of workshops
+#the poorer half are the first 160 workshop after ordering them
+n <- length(x)
+
+poor_half_share <-
+  sum(x[1:(n / 2)]) / sum(x)
+
+poor_half_share
+#The poorer 50% of workshops receives approximately 29.4% of total revenue.
+#instead the Top decile are richest 10%
+#the 10% of 320 workshopa is 32
+top_decile_share <-
+  sum(tail(x, 0.10 * n)) / sum(x)
+
+top_decile_share
+#The richest 10% of workshops receives approximately 22% of total revenue.
+###4 histogram with different bins
+h10 <- hist(
+  workshops$monthly_revenue,
+  breaks = 10,
+  main = "Monthly revenue — 10 breaks",
+  xlab = "Monthly revenue"
+)
+length(h10$counts)
+diff(h10$breaks)[1]
+h60 <- hist(
+  workshops$monthly_revenue,
+  breaks = 60,
+  main = "Monthly revenue — 60 breaks",
+  xlab = "Monthly revenue"
+)
+length(h60$counts) #pretty
+diff(h60$breaks)[1]
+#r not necessarilyguarantee exactly 10 bins but he uses it as a suggestion and chooses "pretty" break
+
+```
+> **(a)** Why can the standard deviations of `monthly_revenue` and `pieces_sold`
+> not be compared directly, and what does the coefficient of variation change?
+##The standard deviations cannot be compared directly because monthly_revenue and pieces_sold are measured in different units and on different scales. The coefficient of variation divides the standard deviation by the mean, producing a unit-free measure of relative variability. Therefore, it allows meaningful comparisons across variables with different units or magnitudes.
+> **(b)** The observed proportions exceed the Chebyshev bounds by a wide margin.
+> Is that a defect of the inequality, of the data, or of neither?
+Neither. Chebyshev's inequality gives a universal minimum guarantee that must hold for any distribution with finite mean and variance. It is therefore deliberately conservative. The actual observed proportions can be much larger than the theoretical lower bounds.
+
+> **(c)** What does the Gini index measure that the standard deviation does not?
+> Which of the two histograms would you use, and why is the choice not neutral?
+The standard deviation measures dispersion around the mean, whereas the Gini index measures concentration or inequality in the distribution of the total amount across units.
+---
+
+# Exercise 3 — Association between two categorical variables
+
+1. Build the contingency table of `qualification` by `craft` and the conditional
+   distribution of `qualification` within each craft
+   (`prop.table(tab, margin = 2)`).
+2. Compute the chi-square statistic with `chisq.test()` and Cramér's V,
+   $V = \sqrt{\chi^2 / (n \cdot (\min(r,c) - 1))}$.
+3. Measure the dependence in mean of `price_per_piece` on `qualification` through
+   eta-squared, the ratio of the between-group deviance to the total deviance, and
+   draw the box-plots of `price_per_piece` by `qualification`:
+
+```r
+grand_mean  <- mean(workshops$price_per_piece)
+group_means <- tapply(workshops$price_per_piece, workshops$qualification, mean)
+group_n     <- table(workshops$qualification)
+
+sum(group_n * (group_means - grand_mean)^2) /
+  sum((workshops$price_per_piece - grand_mean)^2)
+```
+
+```{r ex3, fig.height=4}
+# your code here
+#Contingency table
+tab <- table(
+  workshops$qualification,
+  workshops$craft
+)
+
+tab
+#Conditional distributions
+prop.table(tab, margin = 2)
+conditional <- prop.table(
+  tab,
+  margin = 2
+)
+
+conditional #
+#interpretation:
+#Among Ceramics workshops, about 21% are Apprentice, 34% Craftsman and 44% Master.
+#Independence
+#if qualification e craft were indipendent, the conditional distributions  would be approximately the same among all the columns.
+#Chi-square statistic
+chi <- chisq.test(tab)
+
+chi
+chi$statistic
+chi$p.value
+#Cramér's V
+chi_value <- as.numeric(chi$statistic)
+
+n <- sum(tab)
+
+r <- nrow(tab)
+c <- ncol(tab)
+
+cramer_v <- sqrt(
+  chi_value /
+    (n * (min(r, c) - 1))
+)
+
+cramer_v
+#There is a modest association between qualification and craft.
+
+####
+grand_mean <- mean(
+  workshops$price_per_piece
+)
+
+group_means <- tapply(
+  workshops$price_per_piece,
+  workshops$qualification,
+  mean
+)
+
+group_n <- table(
+  workshops$qualification
+)
+
+eta_squared <-
+  sum(
+    group_n *
+      (group_means - grand_mean)^2
+  ) /
+  sum(
+    (workshops$price_per_piece -
+       grand_mean)^2
+  )
+
+eta_squared #74% of the variability in price_per_piece is between qualification groups.
+#the rest is 1-0.74=0.26
+boxplot(
+  price_per_piece ~ qualification,
+  data = workshops,
+  xlab = "Qualification",
+  ylab = "Price per piece",
+  main = "Price per Piece by Qualification"
+)
+
+```
+
+> **(a)** Why is a comparison of the raw counts not evidence of association, and
+> which comparison is? What would independence in distribution look like in the
+> table of conditional distributions?
+####Raw counts are not sufficient because the groups may have different totals. Conditional distributions allow a meaningful comparison by showing the proportions of qualification levels within each craft. Independence in distribution would mean that these conditional distributions are approximately the same across crafts.
+> **(b)** Which of $\chi^2$ and $V$ would be roughly unchanged if the consortium
+> had ten times as many workshops with the same percentage profile, and why?
+Cramér's V would remain approximately unchanged because it is normalized for sample size, while the chi-square statistic would increase roughly in proportion to the sample size if the percentage profile stayed the same.
+> **(c)** Interpret the value of eta-squared in one sentence.
+#####An eta-squared of about 0.74 means that approximately 74% of the variability in price_per_piece is between qualification groups, while about 26% remains within groups.
+
+
+---
+
+# Exercise 4 — Association between two quantitative variables
+
+1. Compute the Pearson and the Spearman correlation matrices for `years_active`,
+   `price_per_piece`, `pieces_sold`, `quality_score` and `monthly_revenue`
+   (`use = "complete.obs"`), and subtract the first from the second.
+2. Plot `quality_score` against `pieces_sold` and compute the Pearson correlation
+   of the pair.
+
+```{r ex4, fig.height=4}
+# your code here
+quant_vars <- workshops[, c(
+  "years_active",
+  "price_per_piece",
+  "pieces_sold",
+  "quality_score",
+  "monthly_revenue"
+)] #create a smaller dataframe for numerica variables
+#pearson correlation matrix
+pearson_cor <- cor(
+  quant_vars,
+  use = "complete.obs",
+  method = "pearson"
+)
+
+pearson_cor
+#Spearman
+spearman_cor <- cor(
+  quant_vars,
+  use = "complete.obs",
+  method = "spearman"
+)
+
+spearman_cor
+cor_difference <- spearman_cor - pearson_cor
+
+cor_difference
+#As years active increases, price per piece tends to increase very consistently, although the relationship may not be perfectly linear.
+#plot
+plot(
+  workshops$quality_score,
+  workshops$pieces_sold,
+  xlab = "Quality score",
+  ylab = "Pieces sold",
+  main = "Quality Score vs Pieces Sold"
+)
+cor(
+  workshops$quality_score,
+  workshops$pieces_sold,
+  use = "complete.obs",
+  method = "pearson"
+)
+
+```
+
+> **(a)** Which variable appears in the two largest Spearman–Pearson gaps, and
+> what does a positive gap indicate about the form of the relationship?
+###years_active appears in the two largest positive Spearman–Pearson gaps. A positive gap means that the Spearman correlation is stronger than the Pearson correlation, suggesting that the relationship is strongly monotonic but not perfectly linear.
+
+> **(b)** The correlation between `quality_score` and `pieces_sold` is close to
+> zero. Does it follow that the two variables are unrelated?
+###No. A Pearson correlation close to zero only indicates the absence of a strong linear relationship. The scatterplot shows an inverted-u pattern, so quality_score and pieces_sold can still be strongly related in a nonlinear and non-monotonic way
