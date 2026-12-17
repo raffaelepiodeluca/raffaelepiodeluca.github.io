@@ -214,7 +214,22 @@
       .skills-list{gap:0}
     }
 
-  </style>
+  /* Compact, consistent vertical rhythm */
+.hero{padding:42px 0 48px;gap:clamp(28px,5vw,70px)}
+section.content-section{padding:48px 0}
+.section-top{margin-bottom:24px}
+.section-top h2{margin:0}
+.section-intro{margin:14px 0 0}
+.about-grid{gap:clamp(24px,5vw,70px)}
+.about-right p{margin-bottom:15px}
+.project-grid > .project:first-child .project-visual{height:auto;min-height:0;aspect-ratio:16/9;align-self:center}
+.project-grid > .project:first-child .project-body{padding:24px 30px}
+.contact-section{padding:46px 0;margin-top:0}
+.contact-section h2{margin:0 0 16px}
+.contact-layout{gap:36px}
+.footer-inner{padding:18px 0}
+@media(max-width:800px){.hero{padding:28px 0 36px;gap:24px}section.content-section{padding:34px 0}.project-grid > .project:first-child .project-visual{height:auto;aspect-ratio:16/9}.project-grid > .project:first-child .project-body{padding:22px}.contact-section{padding:36px 0}.contact-layout{gap:20px}}
+</style>
 </head>
 <body>
   <!-- The menu remains visible as you scroll. -->
@@ -255,7 +270,7 @@
 
       <section class="content-section" id="projects" aria-labelledby="projects-title">
         <div class="section-top">
-          <div><span class="micro muted">01 / THE EXPLORATIONS</span><h2 id="projects-title">Selected work<span style="color:var(--green)">.</span></h2><p class="section-intro">A growing collection of completed academic and independent projects. Here I share the questions, methods and results behind my work.</p></div>
+          <div><h2 id="projects-title">Selected work<span style="color:var(--green)">.</span></h2><p class="section-intro">A growing collection of completed academic and independent projects. Here I share the questions, methods and results behind my work.</p></div>
           
         </div>
         
@@ -268,7 +283,7 @@
       </section>
 
       <section class="content-section" id="about" aria-labelledby="about-title">
-        <div class="section-top"><div><span class="micro muted">02 / BEHIND THE SCREEN</span><h2 id="about-title">A little about me<span style="color:var(--green)">.</span></h2></div></div>
+        <div class="section-top"><div><h2 id="about-title">A little about me<span style="color:var(--green)">.</span></h2></div></div>
         <div class="about-grid">
           <div class="about-left">I like asking questions.<br><span>Data helps me explore them.</span></div>
           <div class="about-right">
@@ -282,7 +297,7 @@
 
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <div class="container contact-layout">
-        <div><span class="micro" style="color:#b9cbb9">03 / KEEP THE CONVERSATION GOING</span><h2 id="contact-title">Have a question?<br><span>So do I.</span></h2><p>I'm always interested in learning from other people, exchanging ideas and hearing about meaningful student or internship opportunities.</p></div>
+        <div><h2 id="contact-title">Have a question?<br><span>So do I.</span></h2><p>I'm always interested in learning from other people, exchanging ideas and hearing about meaningful student or internship opportunities.</p></div>
         <div class="contact-links">
           <a href="mailto:raffaeledlucawork@gmail.com">Send me an email <span class="arrow">↗</span></a>
           <a href="https://www.linkedin.com/in/raffaele-pio-de-luca-6b696332b/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span class="arrow">↗</span></a>
@@ -292,7 +307,7 @@
     </section>
   </main>
 
-  <footer class="footer"><div class="container footer-inner"><span>© <span id="year">2026</span> RAFFAELE PIO DE LUCA</span><span>BUILT WITH CURIOSITY · NAPLES, ITALY</span><a href="#home">BACK TO TOP ↑</a></div></footer>
+  <footer class="footer"><div class="container footer-inner"><span>© <span id="year">2026</span> RAFFAELE PIO DE LUCA</span><a href="#home">BACK TO TOP ↑</a></div></footer>
 
   <script>
     // These controls filter the existing projects; they do not invent new content.
